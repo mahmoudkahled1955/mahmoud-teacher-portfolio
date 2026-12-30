@@ -1,0 +1,1760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>IGCSE Physics Topic 1 — Interactive Book</title>
+<style>
+:root{
+  --bg:#eef2f8; --paper:#ffffff; --paper2:#f6f8fc; --ink:#14213d; --muted:#5a6a86;
+  --line:#dbe3f0; --navy:#0d1b3e; --navy2:#16295c; --gold:#f5b921; --good:#0e9f6e; --bad:#e02424;
+  --shadow:0 18px 45px rgba(13,27,62,.13); --radius:20px;
+  --c1:#2563eb;--c2:#0891b2;--c3:#7c3aed;--c4:#0e9f6e;--c5:#ea580c;--c6:#dc2626;--c7:#d97706;--c8:#0284c7;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a1122;--paper:#121d38;--paper2:#0f1930;--ink:#eef3ff;--muted:#a9b8d6;--line:#26365e;--shadow:0 18px 45px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Iowan Old Style",Palatino,Georgia,serif;line-height:1.12}
+button,select,input{min-height:40px;font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:282px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#eaf0ff;padding:26px 20px;overflow-y:auto;z-index:40}
+.brand{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#9db4e8;font-weight:700}
+.sidebar h2{font-size:1.55rem;margin:.35rem 0 .2rem;color:#fff}
+.sidebar .sub{color:#b9c9ee;font-size:.92rem;margin:0 0 18px}
+.nav{display:grid;gap:6px}
+.nav a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:10px 12px;border-radius:12px;color:#dbe6ff;font-weight:600;font-size:.95rem;border:1px solid transparent}
+.nav a .n{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.1);font-weight:800}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a.active{background:#fff;color:var(--navy)}
+.nav a.active .n{background:var(--gold);color:var(--navy)}
+.nav a.done .n::after{content:"✓";margin-left:2px;color:var(--good)}
+.side-actions{margin-top:20px;display:grid;gap:10px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:800;background:var(--gold);color:#231a00;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.side-note{font-size:.85rem;color:#a9bde6;margin-top:16px}
+.score-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px}
+.score-pill b{font-size:1.25rem;color:#fff}
+/* ---------- main ---------- */
+main{margin-left:282px;padding:0 clamp(16px,3.5vw,52px) 70px;max-width:1280px}
+.topbar{position:sticky;top:0;z-index:30;margin:0 calc(clamp(16px,3.5vw,52px) * -1);padding:10px clamp(16px,3.5vw,52px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.topbar .where{font-weight:800}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c4),var(--gold));border-radius:99px;transition:width .25s}
+.fs-btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:8px 14px;font-weight:800}
+.mobile-nav{display:none}
+/* ---------- cover ---------- */
+.cover{margin-top:26px;border-radius:28px;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,#2b4fa3 0,transparent 60%),linear-gradient(135deg,#0d1b3e,#17306e 60%,#0b3b5e);color:#fff;box-shadow:var(--shadow);padding:clamp(28px,5vw,58px);position:relative}
+.cover .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:var(--gold)}
+.cover h1{font-size:clamp(2.3rem,6vw,4.4rem);margin:.25rem 0 .4rem;max-width:12ch}
+.cover p{max-width:62ch;color:#cfdcfb;font-size:1.08rem}
+.cover .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cover .credit{margin-top:20px;font-size:1.05rem;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.cover .cover-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;position:relative;z-index:1}
+.cover .cover-actions a{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:800;text-decoration:none;font-size:.98rem}
+.cover .cover-actions a.playlist{background:#e62117;color:#fff}
+.cover .cover-actions a.portfolio{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+footer .credit{display:block;margin-top:6px;font-weight:800;color:var(--ink)}
+.cover .stats span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:99px;font-weight:700;font-size:.92rem}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:22px 0 8px}
+.toc a{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(13,27,62,.07);display:block}
+.toc a:hover{transform:translateY(-2px)}
+.toc .num{font-family:Georgia,serif;font-size:1.9rem;font-weight:700}
+.toc h3{margin:.2rem 0 .3rem;font-size:1.12rem}
+.toc p{margin:0;color:var(--muted);font-size:.92rem}
+/* ---------- chapters ---------- */
+.chapter{margin-top:34px;background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:86px}
+.ch-head{padding:clamp(24px,4vw,44px);color:#fff;position:relative}
+.ch-head .num{font-family:Georgia,serif;font-size:clamp(3rem,8vw,5.2rem);font-weight:700;opacity:.92;line-height:1}
+.ch-head h2{font-size:clamp(1.8rem,4.5vw,2.9rem);margin:.15rem 0 .35rem}
+.ch-head p{margin:0;max-width:70ch;color:rgba(255,255,255,.88)}
+.ch-head .goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ch-head .goals span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 12px;font-size:.86rem;font-weight:700}
+.ch-body{padding:clamp(20px,4vw,44px)}
+.ch-body>h3{font-size:1.55rem;margin:34px 0 8px}
+.ch-body>h3:first-child{margin-top:0}
+.lead{font-size:1.06rem;color:var(--muted);max-width:78ch}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.def{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:15px 17px}
+.def b{display:block;margin-bottom:3px}
+.def span{color:var(--muted);font-size:.95rem}
+.formula{background:var(--navy);color:#fff;border-radius:16px;padding:18px 22px;font-size:clamp(1.15rem,3vw,1.55rem);font-weight:800;text-align:center;margin:16px 0;letter-spacing:.01em}
+.formula small{display:block;font-size:.85rem;font-weight:600;color:#b9c9ee;margin-top:5px}
+.keyline{border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper));padding:13px 18px;border-radius:0 14px 14px 0;margin:16px 0;font-weight:600}
+/* ---------- labs ---------- */
+.lab{border:2px solid var(--line);border-radius:22px;padding:20px;margin:20px 0;background:var(--paper2)}
+.lab h4{margin:0 0 4px;font-size:1.2rem;font-family:Georgia,serif}
+.lab .try{color:var(--muted);margin:0 0 16px;font-size:.96rem}
+.lab-grid{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:22px;align-items:start}
+.ctrl{margin-bottom:16px}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.95rem;margin-bottom:5px}
+.ctrl label output{background:var(--navy);color:#fff;border-radius:8px;padding:1px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--c1);height:40px;margin:0;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.seg button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:8px 14px;font-weight:700}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.result{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-top:14px;font-size:1.02rem}
+.result .big{font-size:1.55rem;font-weight:900;font-variant-numeric:tabular-nums}
+.result p{margin:.3rem 0}
+.viz{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:200px}
+.viz svg,.viz canvas{width:100%;height:auto;display:block}
+.viz canvas{aspect-ratio:4/3}
+.feedback{border-radius:14px;padding:13px 16px;margin-top:12px;font-weight:600;display:none}
+.feedback.show{display:block}
+.feedback.good{background:color-mix(in srgb,var(--good) 14%,var(--paper));border:1px solid var(--good)}
+.feedback.bad{background:color-mix(in srgb,var(--bad) 11%,var(--paper));border:1px solid var(--bad)}
+.rw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.rw>div{border-radius:16px;padding:16px;border:1.5px solid}
+.rw .right{border-color:var(--good);background:color-mix(in srgb,var(--good) 8%,var(--paper))}
+.rw .wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--paper))}
+.rw h5{margin:0 0 6px;font-size:1rem}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.96rem}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+th{background:var(--paper2)}
+/* ---------- quiz ---------- */
+.quiz{margin-top:30px;border-top:3px dashed var(--line);padding-top:22px}
+.quiz h3{font-size:1.5rem;margin:0 0 4px}
+.quiz .q{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.quiz .q p{font-weight:700;margin:0 0 12px}
+.opts{display:grid;gap:9px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:11px 15px;font-weight:600}
+.opts button:hover{border-color:var(--c1)}
+.opts button.correct{background:color-mix(in srgb,var(--good) 16%,var(--paper));border-color:var(--good)}
+.opts button.wrongpick{background:color-mix(in srgb,var(--bad) 13%,var(--paper));border-color:var(--bad)}
+.explain{display:none;margin-top:12px;padding:12px 15px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.explain.show{display:block}
+.final{margin-top:34px;border-radius:28px;background:linear-gradient(135deg,var(--navy),#17306e);color:#fff;padding:clamp(26px,5vw,48px);box-shadow:var(--shadow);text-align:center}
+.final .score{font-family:Georgia,serif;font-size:clamp(3rem,9vw,5.5rem);font-weight:700;color:var(--gold)}
+.final p{color:#cfdcfb;max-width:60ch;margin:8px auto}
+footer{color:var(--muted);text-align:center;padding:30px 10px 0;font-size:.92rem}
+
+/* ---------- v2 polish + collapsible sidebar ---------- */
+body{background:radial-gradient(1100px 520px at 90% -5%,rgba(37,99,235,.16),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(245,185,33,.10),transparent 55%),var(--bg)}
+.sidebar{transition:transform .35s ease;box-shadow:8px 0 34px rgba(13,27,62,.22)}
+main{transition:margin-left .35s ease;margin-right:auto;margin-left:calc(282px + max(0px,(100% - 282px - 1280px)/2))}
+body.nav-hidden .sidebar{transform:translateX(-105%)}
+body.nav-hidden main{margin-left:calc(max(0px,(100% - 1280px)/2));margin-right:auto}
+.nav-toggle{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:8px 14px;font-weight:800;display:inline-flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(13,27,62,.08)}
+.nav-toggle:hover{border-color:var(--gold)}
+.topbar-left{display:flex;gap:10px;align-items:center;min-width:0}
+.topbar .where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapter{border-radius:30px}
+.lab{box-shadow:0 10px 30px rgba(13,27,62,.07);background:linear-gradient(180deg,var(--paper),var(--paper2))}
+.lab h4{display:flex;gap:9px;align-items:baseline}
+.viz{overflow:hidden}
+.viz svg text{font-family:system-ui,sans-serif}
+.result,.feedback,.def,.keyline,.formula{overflow-wrap:break-word}
+.formula{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 12px 26px rgba(13,27,62,.22)}
+.ctrl label{flex-wrap:wrap}
+.toc a{transition:transform .18s ease,box-shadow .18s ease}
+.toc a:hover{box-shadow:0 14px 32px rgba(13,27,62,.14)}
+.opts button,.seg button{transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.opts button:not(:disabled):hover,.seg button:hover{transform:translateY(-1px)}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+th,td{white-space:normal}
+.cover::after{content:"";position:absolute;right:-70px;bottom:-110px;width:320px;height:320px;border-radius:50%;border:44px solid rgba(245,185,33,.16);pointer-events:none}
+@media(max-width:900px){
+  .sidebar{display:block;width:min(84vw,320px);transform:translateX(-105%);z-index:60}
+  body.nav-open .sidebar{transform:translateX(0)}
+  body.nav-hidden main{margin-left:0}
+  .mobile-nav{display:none!important}
+  .chapter{scroll-margin-top:96px}
+  .topbar .where{font-size:.92rem}
+}
+
+@media(max-width:900px){
+  .sidebar{display:none}
+  main{margin-left:auto;margin-right:auto;padding:0 14px 60px}
+  .topbar{margin:0 -14px;padding:10px 14px}
+  .mobile-nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .mobile-nav a{text-decoration:none;font-weight:800;font-size:.86rem;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 12px;min-height:36px;display:inline-flex;align-items:center}
+  .lab-grid{grid-template-columns:1fr}
+  .rw{grid-template-columns:1fr}
+  table{font-size:.8rem}th,td{padding:7px 6px}
+  .chapter{scroll-margin-top:150px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div dir="rtl" lang="ar" style="text-align:center;margin:0 auto 16px;max-width:560px;padding:14px 22px;border-radius:999px;background:linear-gradient(135deg,#f5a623,#f06e28);color:#0a2540;font-size:1.7rem;font-weight:900;letter-spacing:.5px;box-shadow:0 10px 26px rgba(240,110,40,.35);border:3px solid #fff3d6">بسم الله الرحمن الرحيم</div>
+  <div class="brand">Cambridge IGCSE Physics 0625</div>
+  <h2>Topic 1<br>Interactive Book</h2>
+  <p class="sub">Motion, forces and energy — move every slider, test every idea.</p>
+  <nav class="nav" id="sideNav">
+    <a href="#ch1" data-ch="ch1"><span class="n">1.1</span>Physical quantities &amp; measurement</a>
+    <a href="#ch2" data-ch="ch2"><span class="n">1.2</span>Motion</a>
+    <a href="#ch3" data-ch="ch3"><span class="n">1.3</span>Mass and weight</a>
+    <a href="#ch4" data-ch="ch4"><span class="n">1.4</span>Density</a>
+    <a href="#ch5" data-ch="ch5"><span class="n">1.5</span>Forces</a>
+    <a href="#ch6" data-ch="ch6"><span class="n">1.6</span>Momentum</a>
+    <a href="#ch7" data-ch="ch7"><span class="n">1.7</span>Energy, work &amp; power</a>
+    <a href="#ch8" data-ch="ch8"><span class="n">1.8</span>Pressure</a>
+  </nav>
+  <div class="side-actions">
+    <button class="btn" id="fsBtnSide" type="button">⛶ &nbsp;Full screen</button>
+    <div class="score-pill">Quiz score<br><b id="sideScore">0 / 24</b><div style="color:#b9c9ee;font-size:.86rem">Answer the check questions in every chapter.</div></div>
+  </div>
+  <p class="side-note">Tip: every number in this book updates live. Change a value and watch the graph, the diagram and the answer move together.</p>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="topbar-row">
+      <span class="topbar-left"><button class="nav-toggle" id="navToggle" type="button" aria-label="Show or hide chapter index" aria-expanded="true">☰ <span>Chapters</span></button><span class="where" id="whereAmI">Topic 1 · Interactive Book</span></span>
+      <button class="fs-btn" id="fsBtn" type="button">⛶ Full screen</button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <nav class="mobile-nav" aria-label="Chapters">
+      <a href="#ch1">1.1 Measure</a><a href="#ch2">1.2 Motion</a><a href="#ch3">1.3 Weight</a><a href="#ch4">1.4 Density</a>
+      <a href="#ch5">1.5 Forces</a><a href="#ch6">1.6 Momentum</a><a href="#ch7">1.7 Energy</a><a href="#ch8">1.8 Pressure</a>
+    </nav>
+  </div>
+
+  <section class="cover">
+    <div dir="rtl" lang="ar" style="text-align:center;margin:0 auto 16px;max-width:560px;padding:14px 22px;border-radius:999px;background:linear-gradient(135deg,#f5a623,#f06e28);color:#0a2540;font-size:1.7rem;font-weight:900;letter-spacing:.5px;box-shadow:0 10px 26px rgba(240,110,40,.35);border:3px solid #fff3d6">بسم الله الرحمن الرحيم</div>
+    <div class="kicker">Cambridge IGCSE Physics · 0625 · Topic 1</div>
+    <h1>Motion, Forces &amp; Energy</h1>
+    <p>An interactive book for the whole of Topic 1, from measuring length with a ruler to hydraulic machines. Nothing here is just a picture: drag the sliders, press the buttons, crash the cars, stretch the spring — and see the physics happen.</p>
+    <div class="stats"><span>8 chapters · 1.1 to 1.8</span><span>28 live experiments</span><span>24 check questions</span><span>Full-screen mode</span></div>
+    <div class="credit">Done by Mahmoud Khaled</div>
+    <div class="cover-actions">
+      <a class="playlist" id="playlist-link" href="https://www.youtube.com/playlist?list=PLEJ1lHSDK3uA" target="_blank" rel="noopener">▶ Watch the شرح بالعربي playlist on YouTube</a>
+      <a class="portfolio" href="https://mahmoudkahled1955.github.io/mahmoud-teacher-portfolio/" target="_blank" rel="noopener">Mahmoud Khaled — Portfolio</a>
+    </div>
+  </section>
+
+  <div class="toc">
+    <a href="#ch1"><div class="num" style="color:var(--c1)">1.1</div><h3>Physical quantities &amp; measurement</h3><p>Rulers, cylinders, pendulums, scalars and vectors.</p></a>
+    <a href="#ch2"><div class="num" style="color:var(--c2)">1.2</div><h3>Motion</h3><p>Speed, acceleration, graphs and terminal velocity.</p></a>
+    <a href="#ch3"><div class="num" style="color:var(--c3)">1.3</div><h3>Mass and weight</h3><p>Why your mass never changes but your weight does.</p></a>
+    <a href="#ch4"><div class="num" style="color:var(--c4)">1.4</div><h3>Density</h3><p>Float or sink? Measure volume by displacement.</p></a>
+    <a href="#ch5"><div class="num" style="color:var(--c5)">1.5</div><h3>Forces</h3><p>Springs, resultant forces, moments and stability.</p></a>
+    <a href="#ch6"><div class="num" style="color:var(--c6)">1.6</div><h3>Momentum</h3><p>Collisions, impulse and why airbags save lives.</p></a>
+    <a href="#ch7"><div class="num" style="color:var(--c7)">1.7</div><h3>Energy, work &amp; power</h3><p>Energy stores, Sankey diagrams and efficiency.</p></a>
+    <a href="#ch8"><div class="num" style="color:var(--c8)">1.8</div><h3>Pressure</h3><p>Solids, liquids and hydraulic machines.</p></a>
+  </div>
+
+  <!-- ================= 1.1 ================= -->
+  <section class="chapter" id="ch1">
+    <div class="ch-head" style="background:linear-gradient(120deg,#1d4ed8,#2563eb 55%,#0ea5e9)">
+      <div class="num">1.1</div><h2>Physical Quantities &amp; Measurement</h2>
+      <p>Physics starts with measuring. First the words we need, then the instruments — and the mistakes that ruin a reading.</p>
+      <div class="goals"><span>SI units</span><span>Length &amp; volume</span><span>Time &amp; period</span><span>Scalars &amp; vectors</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Physical quantity</b><span>Something that can be measured, written as a number × a unit. Example: 5.2 cm.</span></div>
+        <div class="def"><b>SI unit</b><span>The agreed standard unit. Length: metre (m). Mass: kilogram (kg). Time: second (s).</span></div>
+        <div class="def"><b>Parallax error</b><span>A wrong reading caused by viewing a scale from an angle instead of straight on.</span></div>
+        <div class="def"><b>Meniscus</b><span>The curved surface of a liquid in a measuring cylinder. Read the bottom of the curve.</span></div>
+        <div class="def"><b>Period (T)</b><span>The time for one complete oscillation, in seconds.</span></div>
+        <div class="def"><b>Scalar / Vector</b><span>A scalar has size only (speed, mass). A vector has size <i>and</i> direction (velocity, force).</span></div>
+      </div>
+      <table>
+        <tr><th>Quantity</th><th>Symbol</th><th>SI unit</th><th>Instrument</th></tr>
+        <tr><td>Length</td><td><i>l</i></td><td>metre (m)</td><td>ruler, tape, micrometer</td></tr>
+        <tr><td>Mass</td><td><i>m</i></td><td>kilogram (kg)</td><td>balance</td></tr>
+        <tr><td>Time</td><td><i>t</i></td><td>second (s)</td><td>stopwatch, clock</td></tr>
+        <tr><td>Volume</td><td><i>V</i></td><td>cubic metre (m³)</td><td>measuring cylinder (cm³)</td></tr>
+      </table>
+
+      <div class="lab">
+        <h4>Experiment 1 — Read the ruler (and avoid parallax)</h4>
+        <p class="try">Slide the block to change its true length. Then move your eye: look from the left, straight down, or from the right — and see what reading you <i>think</i> you get.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>True length of block <output id="oRulerLen">7.4 cm</output></label>
+              <input type="range" id="rulerLen" min="2" max="13" step="0.1" value="7.4" aria-label="True length"></div>
+            <div style="font-weight:700">Eye position</div>
+            <div class="seg" id="eyeSeg">
+              <button type="button" data-eye="-1">◀ From the left</button>
+              <button type="button" data-eye="0" class="on">Straight down ✓</button>
+              <button type="button" data-eye="1">From the right ▶</button>
+            </div>
+            <div class="result"><p>Your reading: <span class="big" id="rulerReading">7.4 cm</span></p><p id="rulerNote"></p></div>
+            <div class="feedback" id="rulerFb"></div>
+          </div>
+          <div class="viz"><svg id="rulerSvg" viewBox="0 0 560 250" role="img" aria-label="Ruler and block diagram"></svg></div>
+        </div>
+      </div>
+
+      <div class="lab">
+        <h4>Experiment 2 — Measuring cylinder &amp; the meniscus</h4>
+        <p class="try">Pour water in with the slider. The surface curves — the meniscus. Which level do you read: the top edge or the bottom of the curve?</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Water poured in <output id="oCylVol">46 cm³</output></label>
+              <input type="range" id="cylVol" min="10" max="95" step="1" value="46" aria-label="Water volume"></div>
+            <div style="font-weight:700">I read the…</div>
+            <div class="seg" id="menSeg">
+              <button type="button" data-men="top">Top edge of curve</button>
+              <button type="button" data-men="bottom">Bottom of curve</button>
+            </div>
+            <div class="result"><p>Reading: <span class="big" id="cylReading">—</span></p><p id="cylNote">Choose where you read.</p></div>
+            <div class="feedback" id="cylFb"></div>
+          </div>
+          <div class="viz"><svg id="cylSvg" viewBox="0 0 300 330" role="img" aria-label="Measuring cylinder diagram"></svg></div>
+        </div>
+      </div>
+
+      <h3>Measuring time: the pendulum</h3>
+      <p class="lead">One swing there-and-back is one <b>oscillation</b>. Timing a single swing is inaccurate, so we time 20 oscillations and divide — the reaction-time error is shared over 20 swings.</p>
+      <div class="formula">period T = total time / number of oscillations<small>For a pendulum, a longer string gives a longer period: T = 2π√(L / g), with g ≈ 10 m/s² on Earth.</small></div>
+      <div class="lab">
+        <h4>Experiment 3 — Pendulum period</h4>
+        <p class="try">Change the string length and watch the swing slow down or speed up. Notice: the mass of the bob does not appear in the formula.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>String length L <output id="oPendL">0.50 m</output></label>
+              <input type="range" id="pendL" min="0.15" max="1.2" step="0.01" value="0.5" aria-label="Pendulum length"></div>
+            <div class="result">
+              <p>Period T = 2π√(L / g) = <span class="big" id="pendT">1.41 s</span></p>
+              <p id="pend20"></p><p id="pendFreq"></p>
+            </div>
+          </div>
+          <div class="viz"><svg id="pendSvg" viewBox="0 0 360 300" role="img" aria-label="Swinging pendulum"></svg></div>
+        </div>
+      </div>
+
+      <h3>Scalars and vectors</h3>
+      <p class="lead">Walk 3 m east then 4 m north: the <b>distance</b> walked (scalar) is 7 m, but your <b>displacement</b> (vector) from the start is 5 m at an angle. Vectors are added tip-to-tail — never by simply adding the numbers.</p>
+      <div class="lab">
+        <h4>Experiment 4 — Add two vectors</h4>
+        <p class="try">Two forces pull a ring: one east, one north. Change both and find the resultant — the single force with the same effect.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Force east F₁ <output id="oVec1">3.0 N</output></label>
+              <input type="range" id="vec1" min="0" max="10" step="0.5" value="3" aria-label="East force"></div>
+            <div class="ctrl"><label>Force north F₂ <output id="oVec2">4.0 N</output></label>
+              <input type="range" id="vec2" min="0" max="10" step="0.5" value="4" aria-label="North force"></div>
+            <div class="result"><p>Resultant R = √(F₁² + F₂²) = <span class="big" id="vecR">5.0 N</span></p><p id="vecAng"></p></div>
+          </div>
+          <div class="viz"><svg id="vecSvg" viewBox="0 0 380 320" role="img" aria-label="Vector addition diagram"></svg></div>
+        </div>
+      </div>
+      <div class="rw">
+        <div class="right"><h5>✓ Right</h5>Eye level with the meniscus, read bottom of curve; ruler zero aligned with the end of the object; time 20 swings and divide.</div>
+        <div class="wrong"><h5>✗ Wrong</h5>Reading a scale from an angle (parallax); reading the top of the meniscus; adding vectors as plain numbers (3 N + 4 N at right angles is 5 N, not 7 N).</div>
+      </div>
+      <div class="lab"><h4>Experiment 4b — Prefix converter</h4>
+<p class="try">Prefixes are just powers of ten. Slide the length and read it in every unit at once — notice each step right divides by 1000 (or 100 for cm).</p>
+<div class="lab-grid"><div>
+<div class="ctrl"><label>Length <output id="oPref">2.50 m</output></label><input type="range" id="prefM" min="0.01" max="5" step="0.01" value="2.5" aria-label="Length in metres"></div>
+<div class="result"><p id="prefOut"></p></div></div>
+<div class="viz"><svg id="prefSvg" viewBox="0 0 560 190" role="img" aria-label="Prefix scale"></svg></div></div></div>
+<div class="quiz" data-quiz="1"></div>
+    </div>
+  </section>
+
+  <!-- ================= 1.2 ================= -->
+  <section class="chapter" id="ch2">
+    <div class="ch-head" style="background:linear-gradient(120deg,#155e75,#0891b2 55%,#22d3ee)">
+      <div class="num">1.2</div><h2>Motion</h2>
+      <p>Speed, velocity and acceleration — and the two graphs that describe every journey: distance–time and speed–time.</p>
+      <div class="goals"><span>Speed &amp; velocity</span><span>Acceleration</span><span>Motion graphs</span><span>Terminal velocity</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Speed</b><span>Distance travelled per unit time. A scalar, in m/s.</span></div>
+        <div class="def"><b>Velocity</b><span>Speed in a stated direction — displacement per unit time. A vector, in m/s.</span></div>
+        <div class="def"><b>Acceleration</b><span>Change in velocity per unit time, in m/s². Slowing down is deceleration.</span></div>
+        <div class="def"><b>Gradient</b><span>The slope of a graph line: change in the vertical quantity / change in time.</span></div>
+        <div class="def"><b>Air resistance (drag)</b><span>A friction force from air, opposing motion; it grows as speed grows.</span></div>
+        <div class="def"><b>Terminal velocity</b><span>The steady maximum speed of a falling object, when drag balances weight.</span></div>
+      </div>
+      <div class="formula">speed = distance / time &nbsp;&nbsp;·&nbsp;&nbsp; acceleration = (v − u) / t<small>u = initial velocity, v = final velocity, t = time taken.</small></div>
+
+      <div class="lab">
+        <h4>Experiment 5 — Build a journey: distance–time graph</h4>
+        <p class="try">A cyclist rides at one steady speed, rests, then rides again. Set the speeds and times. The gradient of each section is the speed — steeper means faster, flat means at rest.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Speed 1 <output id="oDtV1">6 m/s</output></label><input type="range" id="dtV1" min="0" max="15" step="1" value="6" aria-label="First speed"></div>
+            <div class="ctrl"><label>Time 1 <output id="oDtT1">10 s</output></label><input type="range" id="dtT1" min="2" max="20" step="1" value="10" aria-label="First time"></div>
+            <div class="ctrl"><label>Rest time <output id="oDtRest">5 s</output></label><input type="range" id="dtRest" min="0" max="15" step="1" value="5" aria-label="Rest time"></div>
+            <div class="ctrl"><label>Speed 2 <output id="oDtV2">3 m/s</output></label><input type="range" id="dtV2" min="0" max="15" step="1" value="3" aria-label="Second speed"></div>
+            <div class="ctrl"><label>Time 2 <output id="oDtT2">10 s</output></label><input type="range" id="dtT2" min="2" max="20" step="1" value="10" aria-label="Second time"></div>
+            <div class="result"><p id="dtOut"></p><p>Average speed = <span class="big" id="dtAvg">—</span></p></div>
+          </div>
+          <div class="viz"><canvas id="dtCanvas" width="640" height="480" aria-label="Distance time graph"></canvas></div>
+        </div>
+      </div>
+
+      <div class="lab">
+        <h4>Experiment 6 — Speed–time graph: gradient &amp; area</h4>
+        <p class="try">A car changes speed steadily from u to v. The <b>gradient</b> gives acceleration; the <b>area under the line</b> gives the distance travelled.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Initial speed u <output id="oStU">4 m/s</output></label><input type="range" id="stU" min="0" max="25" step="1" value="4" aria-label="Initial speed"></div>
+            <div class="ctrl"><label>Final speed v <output id="oStV">16 m/s</output></label><input type="range" id="stV" min="0" max="30" step="1" value="16" aria-label="Final speed"></div>
+            <div class="ctrl"><label>Time t <output id="oStT">6 s</output></label><input type="range" id="stT" min="1" max="15" step="1" value="6" aria-label="Time"></div>
+            <div class="result">
+              <p>Acceleration a = (v − u) / t = <span class="big" id="stAcc">2.0 m/s²</span></p>
+              <p id="stDist"></p>
+            </div>
+            <div class="keyline">Try v smaller than u: the gradient goes negative — that is deceleration.</div>
+          </div>
+          <div class="viz"><canvas id="stCanvas" width="640" height="480" aria-label="Speed time graph"></canvas></div>
+        </div>
+      </div>
+
+      <div class="rw">
+        <div class="right"><h5>✓ Right</h5>On a distance–time graph, a horizontal line means <b>stationary</b>. On a speed–time graph, a horizontal line means <b>constant speed</b>. Same shape, different meaning — always read the axes.</div>
+        <div class="wrong"><h5>✗ Wrong</h5>“The line goes down, so it is slowing down” on a distance–time graph. A downward slope there means moving <b>back towards the start</b>.</div>
+      </div>
+
+      <h3>Falling objects &amp; terminal velocity</h3>
+      <p class="lead">A falling crate speeds up, so air resistance grows. When drag equals weight, the resultant force is zero, acceleration stops, and the crate falls at a steady <b>terminal velocity</b>. A bigger parachute reaches that balance at a lower speed; a heavier crate needs more drag, so it falls faster.</p>
+      <div class="lab">
+        <h4>Experiment 7 — Terminal velocity</h4>
+        <p class="try">Change the mass and the parachute size, then press Drop and watch the speed–time curve flatten.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Crate mass <output id="oTvM">60 kg</output></label><input type="range" id="tvM" min="10" max="120" step="5" value="60" aria-label="Crate mass"></div>
+            <div class="ctrl"><label>Parachute area <output id="oTvA">20 m²</output></label><input type="range" id="tvA" min="2" max="40" step="1" value="20" aria-label="Parachute area"></div>
+            <button class="btn" id="tvDrop" type="button" style="background:var(--c2);color:#fff">▶ Drop the crate</button>
+            <div class="result"><p>Weight = <span id="tvW">600 N</span></p>
+              <p>Terminal velocity ≈ <span class="big" id="tvOut">—</span></p><p id="tvNote"></p></div>
+          </div>
+          <div class="viz"><canvas id="tvCanvas" width="640" height="480" aria-label="Terminal velocity graph"></canvas></div>
+        </div>
+      </div>
+      <div class="lab"><h4>Experiment 7b — Speed unit converter</h4>
+<p class="try">Road signs use km/h, physics uses m/s. Slide the speed and convert both ways: divide by 3.6 to get m/s, multiply by 3.6 to get km/h.</p>
+<div class="lab-grid"><div>
+<div class="ctrl"><label>Speed <output id="oKmh">72 km/h</output></label><input type="range" id="kmh" min="0" max="180" step="1" value="72" aria-label="Speed in kilometres per hour"></div>
+<div class="result"><p><span class="big" id="msOut"></span></p><p id="kmhNote"></p></div></div>
+<div class="viz"><svg id="speedSvg" viewBox="0 0 560 190" role="img" aria-label="Speedometer"></svg></div></div></div>
+<div class="quiz" data-quiz="2"></div>
+    </div>
+  </section>
+
+  <!-- ================= 1.3 ================= -->
+  <section class="chapter" id="ch3">
+    <div class="ch-head" style="background:linear-gradient(120deg,#4c1d95,#7c3aed 55%,#c084fc)">
+      <div class="num">1.3</div><h2>Mass and Weight</h2>
+      <p>Mass is how much matter you are made of. Weight is a force — and forces depend on where you stand.</p>
+      <div class="goals"><span>Mass (kg)</span><span>Weight (N)</span><span>g</span><span>W = m × g</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Mass</b><span>The quantity of matter in an object, in kilograms (kg). It is the same everywhere.</span></div>
+        <div class="def"><b>Weight</b><span>The gravitational force pulling on a mass, in newtons (N). It is a force, so it has direction (downwards).</span></div>
+        <div class="def"><b>Gravitational field strength, g</b><span>The force per unit mass at a place, in N/kg. On Earth g ≈ 10 N/kg; on the Moon g ≈ 1.6 N/kg.</span></div>
+        <div class="def"><b>Inertia</b><span>The reluctance of a mass to change its motion. More mass = more inertia.</span></div>
+      </div>
+      <div class="formula">weight W = mass m × gravitational field strength g<small>Newtons = kilograms × newtons per kilogram.</small></div>
+      <div class="lab">
+        <h4>Experiment 8 — Take your mass to another world</h4>
+        <p class="try">Choose a place, then change the mass. Watch what changes — and what refuses to change.</p>
+        <div class="lab-grid">
+          <div>
+            <div style="font-weight:700">Where are you?</div>
+            <div class="seg" id="planetSeg">
+              <button type="button" data-g="1.6" data-name="the Moon">🌕 Moon · g = 1.6</button>
+              <button type="button" data-g="3.7" data-name="Mars">Mars · g = 3.7</button>
+              <button type="button" data-g="10" data-name="Earth" class="on">🌍 Earth · g = 10</button>
+              <button type="button" data-g="25" data-name="Jupiter">Jupiter · g = 25</button>
+            </div>
+            <div class="ctrl"><label>Mass <output id="oMass">60 kg</output></label>
+              <input type="range" id="massSlider" min="1" max="120" step="1" value="60" aria-label="Mass"></div>
+            <div class="result">
+              <p>Mass = <span class="big" id="massOut">60 kg</span> <span style="color:var(--muted)">(everywhere)</span></p>
+              <p>Weight on <span id="planetName">Earth</span> = m × g = <span class="big" id="weightOut">600 N</span></p>
+              <p id="weightNote"></p>
+            </div>
+          </div>
+          <div class="viz"><svg id="planetSvg" viewBox="0 0 420 320" role="img" aria-label="Mass and weight comparison"></svg></div>
+        </div>
+      </div>
+      <div class="rw">
+        <div class="right"><h5>✓ Right</h5>A beam balance compares masses, so it reads correctly on the Moon. A spring balance measures force (weight), so it must be recalibrated there.</div>
+        <div class="wrong"><h5>✗ Wrong</h5>“My weight is 60 kg.” Kilograms measure mass. Your weight on Earth is about 600 <b>newtons</b>.</div>
+      </div>
+      <div class="quiz" data-quiz="3"></div>
+    </div>
+  </section>
+
+  <!-- ================= 1.4 ================= -->
+  <section class="chapter" id="ch4">
+    <div class="ch-head" style="background:linear-gradient(120deg,#065f46,#0e9f6e 55%,#34d399)">
+      <div class="num">1.4</div><h2>Density</h2>
+      <p>Why does a steel ship float while a steel nail sinks? Density — how much mass is packed into each unit of volume.</p>
+      <div class="goals"><span>ρ = m / V</span><span>Float or sink</span><span>Displacement</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Density (ρ)</b><span>Mass per unit volume. Units: kg/m³ or g/cm³. Water: 1.0 g/cm³ = 1000 kg/m³.</span></div>
+        <div class="def"><b>Volume</b><span>The space an object occupies, in m³ or cm³. 1 m³ = 1 000 000 cm³.</span></div>
+        <div class="def"><b>Displacement</b><span>Finding the volume of an irregular solid from the rise in liquid level when it is submerged.</span></div>
+        <div class="def"><b>Upthrust</b><span>The upward force from a liquid on a submerged object. An object floats when upthrust balances weight.</span></div>
+      </div>
+      <div class="formula">density ρ = mass m / volume V<small>An object floats in water if its average density is less than 1.0 g/cm³.</small></div>
+
+      <div class="lab">
+        <h4>Experiment 9 — Density calculator: float or sink?</h4>
+        <p class="try">Set the mass and volume of a block, or tap a material. The block in the tank shows the verdict.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="seg" id="matSeg">
+              <button type="button" data-m="24" data-v="100">Cork</button>
+              <button type="button" data-m="90" data-v="100">Ice</button>
+              <button type="button" data-m="100" data-v="100">Water</button>
+              <button type="button" data-m="270" data-v="100">Aluminium</button>
+              <button type="button" data-m="780" data-v="100">Steel</button>
+            </div>
+            <div class="ctrl"><label>Mass <output id="oDenM">90 g</output></label><input type="range" id="denM" min="10" max="800" step="5" value="90" aria-label="Mass in grams"></div>
+            <div class="ctrl"><label>Volume <output id="oDenV">100 cm³</output></label><input type="range" id="denV" min="20" max="300" step="5" value="100" aria-label="Volume"></div>
+            <div class="result"><p>ρ = m / V = <span class="big" id="denOut">0.90 g/cm³</span></p><p id="denNote"></p></div>
+          </div>
+          <div class="viz"><svg id="tankSvg" viewBox="0 0 420 320" role="img" aria-label="Block floating or sinking in a tank"></svg></div>
+        </div>
+      </div>
+
+      <div class="lab">
+        <h4>Experiment 10 — Volume by displacement</h4>
+        <p class="try">A stone of mass 78 g is lowered into 50 cm³ of water. Change the stone's volume and read the new level — the rise <i>is</i> the stone's volume.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Stone volume <output id="oDispV">30 cm³</output></label>
+              <input type="range" id="dispV" min="5" max="45" step="1" value="30" aria-label="Stone volume"></div>
+            <div class="result">
+              <p>Level rises: 50 cm³ → <span class="big" id="dispLevel">80 cm³</span></p>
+              <p id="dispCalc"></p>
+            </div>
+          </div>
+          <div class="viz"><svg id="dispSvg" viewBox="0 0 340 320" role="img" aria-label="Displacement cylinder"></svg></div>
+        </div>
+      </div>
+      <div class="keyline">Measuring density in the lab: mass on a balance; volume of a regular solid from its dimensions, or of an irregular solid by displacement; then ρ = m / V.</div>
+      <div class="lab"><h4>Experiment 10b — Liquid layers</h4>
+<p class="try">Oil (0.80 g/cm³) and water (1.00 g/cm³) do not mix. Drop in a bead and change its density: where does it settle?</p>
+<div class="lab-grid"><div>
+<div class="ctrl"><label>Bead density <output id="oBead">0.90 g/cm³</output></label><input type="range" id="beadD" min="0.5" max="1.4" step="0.01" value="0.9" aria-label="Bead density"></div>
+<div class="result"><p id="beadOut"></p></div></div>
+<div class="viz"><svg id="layerSvg" viewBox="0 0 340 300" role="img" aria-label="Liquid layers"></svg></div></div></div>
+<div class="quiz" data-quiz="4"></div>
+    </div>
+  </section>
+
+  <!-- ================= 1.5 ================= -->
+  <section class="chapter" id="ch5">
+    <div class="ch-head" style="background:linear-gradient(120deg,#9a3412,#ea580c 55%,#fb923c)">
+      <div class="num">1.5</div><h2>Forces</h2>
+      <p>Pushes and pulls: stretching springs, combining forces, turning effects and staying upright.</p>
+      <div class="goals"><span>Hooke's law</span><span>Resultant force</span><span>Moments</span><span>Centre of mass &amp; stability</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Force</b><span>A push or pull, in newtons (N). A vector: size and direction both matter.</span></div>
+        <div class="def"><b>Resultant force</b><span>The single force that has the same effect as all the forces acting together.</span></div>
+        <div class="def"><b>Extension</b><span>How much a spring stretches: stretched length − original length.</span></div>
+        <div class="def"><b>Spring constant (k)</b><span>Force needed per unit extension, in N/m. A stiff spring has a large k.</span></div>
+        <div class="def"><b>Moment</b><span>The turning effect of a force about a pivot: force × perpendicular distance from the pivot, in N m.</span></div>
+        <div class="def"><b>Centre of mass</b><span>The point where the whole weight of an object can be thought to act.</span></div>
+      </div>
+
+      <h3>Stretching a spring — Hooke's law</h3>
+      <p class="lead">Up to the <b>limit of proportionality</b>, extension is proportional to load: double the load, double the stretch. Beyond that limit the spring is damaged and no longer returns to its original length.</p>
+      <div class="formula">F = k × x<small>F = load (N), k = spring constant (N/m), x = extension (m).</small></div>
+      <div class="lab">
+        <h4>Experiment 11 — Load–extension graph</h4>
+        <p class="try">Hang loads on the spring. Change the spring's stiffness k and watch the gradient of the graph change. Push the load past 8 N to break proportionality.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Load F <output id="oSprF">4.0 N</output></label><input type="range" id="sprF" min="0" max="12" step="0.5" value="4" aria-label="Load"></div>
+            <div class="ctrl"><label>Spring constant k <output id="oSprK">50 N/m</output></label><input type="range" id="sprK" min="20" max="120" step="5" value="50" aria-label="Spring constant"></div>
+            <div class="result"><p>Extension x = F / k = <span class="big" id="sprX">8.0 cm</span></p><p id="sprNote"></p></div>
+          </div>
+          <div>
+            <div class="viz"><svg id="sprSvg" viewBox="0 0 300 300" role="img" aria-label="Spring stretching"></svg></div>
+            <div class="viz" style="margin-top:12px"><canvas id="sprCanvas" width="640" height="440" aria-label="Load extension graph"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Resultant force</h3>
+      <p class="lead">Forces in the same direction add; forces in opposite directions subtract. If the resultant is zero, motion does not change: a stationary object stays still, a moving object keeps a constant velocity.</p>
+      <div class="lab">
+        <h4>Experiment 12 — Tug of war</h4>
+        <p class="try">Pull the crate left and right. Find the combinations that balance it — and what happens when they don't.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Pull to the left <output id="oResL">300 N</output></label><input type="range" id="resL" min="0" max="800" step="50" value="300" aria-label="Left force"></div>
+            <div class="ctrl"><label>Pull to the right <output id="oResR">500 N</output></label><input type="range" id="resR" min="0" max="800" step="50" value="500" aria-label="Right force"></div>
+            <div class="result"><p>Resultant = <span class="big" id="resOut">200 N →</span></p><p id="resNote"></p></div>
+          </div>
+          <div class="viz"><svg id="resSvg" viewBox="0 0 520 260" role="img" aria-label="Resultant force diagram"></svg></div>
+        </div>
+      </div>
+
+      <h3>Moments and balance</h3>
+      <div class="formula">moment = force × perpendicular distance from pivot<small>Balanced when total clockwise moment = total anticlockwise moment.</small></div>
+      <div class="lab">
+        <h4>Experiment 13 — Balance the beam</h4>
+        <p class="try">Two loads on a beam. Move them and change their weights (g = 10 N/kg). A small load far from the pivot can balance a big load close in.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Left mass <output id="oBeamML">4 kg</output></label><input type="range" id="beamML" min="1" max="10" step="0.5" value="4" aria-label="Left mass"></div>
+            <div class="ctrl"><label>Left distance from pivot <output id="oBeamDL">0.50 m</output></label><input type="range" id="beamDL" min="0.1" max="1" step="0.05" value="0.5" aria-label="Left distance"></div>
+            <div class="ctrl"><label>Right mass <output id="oBeamMR">2 kg</output></label><input type="range" id="beamMR" min="1" max="10" step="0.5" value="2" aria-label="Right mass"></div>
+            <div class="ctrl"><label>Right distance from pivot <output id="oBeamDR">1.00 m</output></label><input type="range" id="beamDR" min="0.1" max="1" step="0.05" value="1" aria-label="Right distance"></div>
+            <div class="result"><p id="beamOut"></p><p><span class="big" id="beamVerdict">Balanced ✓</span></p></div>
+          </div>
+          <div class="viz"><svg id="beamSvg" viewBox="0 0 560 300" role="img" aria-label="Balance beam"></svg></div>
+        </div>
+      </div>
+
+      <h3>Stability</h3>
+      <p class="lead">An object topples when the line of action of its weight falls <b>outside</b> its base. A low centre of mass and a wide base make it stable — that is why racing cars are low and wide, and why a bus has heavy parts near the floor.</p>
+      <div class="lab">
+        <h4>Experiment 14 — How far can it tilt?</h4>
+        <p class="try">Change the base width and the height of the centre of mass. The angle shown is how far the block can tilt before it topples.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Base width <output id="oStabW">0.60 m</output></label><input type="range" id="stabW" min="0.2" max="1.2" step="0.05" value="0.6" aria-label="Base width"></div>
+            <div class="ctrl"><label>Centre of mass height <output id="oStabH">0.40 m</output></label><input type="range" id="stabH" min="0.15" max="1" step="0.05" value="0.4" aria-label="Centre of mass height"></div>
+            <div class="result"><p>Topples after tilting <span class="big" id="stabOut">37°</span></p><p id="stabNote"></p></div>
+          </div>
+          <div class="viz"><svg id="stabSvg" viewBox="0 0 420 320" role="img" aria-label="Stability diagram"></svg></div>
+        </div>
+      </div>
+      <div class="quiz" data-quiz="5"></div>
+    </div>
+  </section>
+
+  <!-- ================= 1.6 ================= -->
+  <section class="chapter" id="ch6">
+    <div class="ch-head" style="background:linear-gradient(120deg,#7f1d1d,#dc2626 55%,#f87171)">
+      <div class="num">1.6</div><h2>Momentum</h2>
+      <p>The quantity that is always conserved in a collision — and the reason crumple zones and airbags work.</p>
+      <div class="goals"><span>p = m × v</span><span>Conservation</span><span>Impulse</span><span>Safety</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Momentum (p)</b><span>Mass × velocity, in kg m/s. A vector — direction matters, so give one direction as positive.</span></div>
+        <div class="def"><b>Conservation of momentum</b><span>In a closed system, total momentum before a collision = total momentum after it.</span></div>
+        <div class="def"><b>Impulse</b><span>Force × time for which it acts. Impulse = change in momentum, in N s.</span></div>
+        <div class="def"><b>Elastic / inelastic</b><span>In an elastic collision kinetic energy is conserved too. In an inelastic one, some KE becomes heat, sound and deformation.</span></div>
+      </div>
+      <div class="formula">momentum p = mass m × velocity v<small>A heavy truck at low speed can have the same momentum as a light car at high speed.</small></div>
+
+      <div class="lab">
+        <h4>Experiment 15 — Momentum calculator</h4>
+        <p class="try">Compare a truck and a car. Can you make their momenta equal?</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Truck mass <output id="oMomTM">4000 kg</output></label><input type="range" id="momTM" min="1000" max="8000" step="250" value="4000" aria-label="Truck mass"></div>
+            <div class="ctrl"><label>Truck velocity <output id="oMomTV">5 m/s</output></label><input type="range" id="momTV" min="0" max="30" step="1" value="5" aria-label="Truck velocity"></div>
+            <div class="ctrl"><label>Car mass <output id="oMomCM">1000 kg</output></label><input type="range" id="momCM" min="500" max="2000" step="100" value="1000" aria-label="Car mass"></div>
+            <div class="ctrl"><label>Car velocity <output id="oMomCV">20 m/s</output></label><input type="range" id="momCV" min="0" max="40" step="1" value="20" aria-label="Car velocity"></div>
+            <div class="result"><p id="momOut"></p></div>
+          </div>
+          <div class="viz"><svg id="momSvg" viewBox="0 0 560 300" role="img" aria-label="Truck and car moving right"></svg></div>
+        </div>
+      </div>
+
+      <h3>Collisions: momentum is conserved</h3>
+      <p class="lead">When two vehicles collide and stick together, add their momenta (with signs for direction), then share the total between the combined mass.</p>
+      <div class="formula">m₁u₁ + m₂u₂ = (m₁ + m₂) × v<small>u = velocity before, v = shared velocity after sticking.</small></div>
+      <div class="lab">
+        <h4>Experiment 16 — Crash simulator (vehicles stick)</h4>
+        <p class="try">Set both masses and velocities — a negative velocity means travelling left, front first. Press Crash and watch the momenta before and after.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Red car mass m₁ <output id="oColM1">1000 kg</output></label><input type="range" id="colM1" min="500" max="3000" step="100" value="1000" aria-label="Red car mass"></div>
+            <div class="ctrl"><label>Red car velocity u₁ <output id="oColU1">+15 m/s</output></label><input type="range" id="colU1" min="-20" max="25" step="1" value="15" aria-label="Red car velocity"></div>
+            <div class="ctrl"><label>Blue car mass m₂ <output id="oColM2">1500 kg</output></label><input type="range" id="colM2" min="500" max="3000" step="100" value="1500" aria-label="Blue car mass"></div>
+            <div class="ctrl"><label>Blue car velocity u₂ <output id="oColU2">0 m/s</output></label><input type="range" id="colU2" min="-20" max="25" step="1" value="0" aria-label="Blue car velocity"></div>
+            <button class="btn" id="colGo" type="button" style="background:var(--c6);color:#fff">▶ Crash!</button>
+            <div class="result"><p id="colBefore"></p><p>Shared velocity after: <span class="big" id="colAfter">—</span></p><p id="colKE"></p></div>
+          </div>
+          <div class="viz"><canvas id="colCanvas" width="680" height="420" aria-label="Collision animation"></canvas></div>
+        </div>
+      </div>
+
+      <h3>Impulse and safety</h3>
+      <p class="lead">Stopping needs a fixed change in momentum. Spread that change over a <b>longer time</b> and the force falls: that is exactly what crumple zones, seat belts and airbags do.</p>
+      <div class="formula">force = change in momentum / time taken &nbsp;·&nbsp; F = Δp / t</div>
+      <div class="lab">
+        <h4>Experiment 17 — Why airbags work</h4>
+        <p class="try">A 70 kg driver travelling at 15 m/s must stop. Slide the stopping time from a rigid dashboard (0.05 s) to an airbag (0.50 s) and watch the force collapse.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Driver mass <output id="oImpM">70 kg</output></label><input type="range" id="impM" min="40" max="100" step="5" value="70" aria-label="Driver mass"></div>
+            <div class="ctrl"><label>Speed before crash <output id="oImpV">15 m/s</output></label><input type="range" id="impV" min="5" max="30" step="1" value="15" aria-label="Speed"></div>
+            <div class="ctrl"><label>Stopping time <output id="oImpT">0.10 s</output></label><input type="range" id="impT" min="0.05" max="0.6" step="0.01" value="0.1" aria-label="Stopping time"></div>
+            <div class="result"><p>Δp = <span id="impDp">1050 kg m/s</span></p>
+              <p>Average force F = Δp / t = <span class="big" id="impF">10 500 N</span></p><p id="impNote"></p></div>
+          </div>
+          <div class="viz"><svg id="impSvg" viewBox="0 0 460 300" role="img" aria-label="Force comparison bars"></svg></div>
+        </div>
+      </div>
+      <div class="rw">
+        <div class="right"><h5>✓ Right</h5>Longer stopping time → smaller force. Crumple zones, airbags, seat belts and bending your knees on landing all buy time.</div>
+        <div class="wrong"><h5>✗ Wrong</h5>“The airbag reduces the momentum change.” It does not — Δp is fixed by mass and speed. Only the <b>time</b> (and so the force) changes.</div>
+      </div>
+      <div class="lab"><h4>Experiment 17b — Recoil</h4>
+<p class="try">A cannon fires a shell forwards, so the cannon recoils backwards: total momentum before = total momentum after = 0. Change the masses and shell speed.</p>
+<div class="lab-grid"><div>
+<div class="ctrl"><label>Shell mass <output id="oShellM">10 kg</output></label><input type="range" id="shellM" min="2" max="40" step="1" value="10" aria-label="Shell mass"></div>
+<div class="ctrl"><label>Shell speed <output id="oShellV">200 m/s</output></label><input type="range" id="shellV" min="50" max="400" step="10" value="200" aria-label="Shell speed"></div>
+<div class="ctrl"><label>Cannon mass <output id="oCanM">1000 kg</output></label><input type="range" id="canM" min="200" max="3000" step="50" value="1000" aria-label="Cannon mass"></div>
+<div class="result"><p>Recoil speed: <span class="big" id="recoilOut"></span></p><p id="recoilNote"></p></div></div>
+<div class="viz"><svg id="recoilSvg" viewBox="0 0 560 220" role="img" aria-label="Cannon recoil"></svg></div></div></div>
+<div class="quiz" data-quiz="6"></div>
+    </div>
+  </section>
+
+  <!-- ================= 1.7 ================= -->
+  <section class="chapter" id="ch7">
+    <div class="ch-head" style="background:linear-gradient(120deg,#92400e,#d97706 55%,#fbbf24)">
+      <div class="num">1.7</div><h2>Energy, Work &amp; Power</h2>
+      <p>Energy is never created or destroyed — it only moves between stores. Work is how we transfer it; power is how fast.</p>
+      <div class="goals"><span>Energy stores</span><span>Ek &amp; Ep</span><span>Work</span><span>Power &amp; efficiency</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Energy store</b><span>Where energy is kept: kinetic, gravitational potential, elastic, thermal, chemical, nuclear.</span></div>
+        <div class="def"><b>Kinetic energy (Ek)</b><span>The energy of a moving object: Ek = ½ m v², in joules (J).</span></div>
+        <div class="def"><b>Gravitational potential energy (Ep)</b><span>Energy stored by lifting a mass: Ep = m g h, in joules.</span></div>
+        <div class="def"><b>Work done</b><span>Energy transferred when a force moves its point of application: W = F × d, in joules.</span></div>
+        <div class="def"><b>Power</b><span>Rate of transferring energy: P = E / t, in watts (W). 1 W = 1 J/s.</span></div>
+        <div class="def"><b>Efficiency</b><span>Useful energy out / total energy in. Always less than 100% — the rest is wasted, usually as thermal energy.</span></div>
+      </div>
+      <div class="keyline">Conservation of energy: energy cannot be created or destroyed, only transferred between stores. A Sankey diagram shows the split — arrow widths are proportional to energy.</div>
+
+      <div class="lab">
+        <h4>Experiment 18 — Kinetic &amp; potential energy</h4>
+        <p class="try">Lift a mass, then let it fall: Ep becomes Ek. Notice Ek depends on v<b>²</b> — double the speed, four times the energy.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Mass <output id="oEnM">2.0 kg</output></label><input type="range" id="enM" min="0.5" max="10" step="0.5" value="2" aria-label="Mass"></div>
+            <div class="ctrl"><label>Height h <output id="oEnH">5.0 m</output></label><input type="range" id="enH" min="0" max="20" step="0.5" value="5" aria-label="Height"></div>
+            <div class="ctrl"><label>Speed v <output id="oEnV">10 m/s</output></label><input type="range" id="enV" min="0" max="30" step="1" value="10" aria-label="Speed"></div>
+            <div class="result">
+              <p>Ep = m g h = <span class="big" id="enEp">100 J</span></p>
+              <p>Ek = ½ m v² = <span class="big" id="enEk">100 J</span></p>
+              <p id="enFall"></p>
+            </div>
+          </div>
+          <div class="viz"><svg id="enSvg" viewBox="0 0 460 320" role="img" aria-label="Energy bars"></svg></div>
+        </div>
+      </div>
+
+      <div class="lab">
+        <h4>Experiment 19 — Sankey diagram &amp; efficiency</h4>
+        <p class="try">A motor takes in electrical energy. Set the input and the efficiency; the arrows split into useful kinetic energy and wasted thermal energy.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Energy input <output id="oSanIn">1000 J</output></label><input type="range" id="sanIn" min="200" max="2000" step="50" value="1000" aria-label="Energy input"></div>
+            <div class="ctrl"><label>Efficiency <output id="oSanEff">70%</output></label><input type="range" id="sanEff" min="5" max="98" step="1" value="70" aria-label="Efficiency"></div>
+            <div class="result"><p id="sanOut"></p></div>
+          </div>
+          <div class="viz"><svg id="sanSvg" viewBox="0 0 560 320" role="img" aria-label="Sankey diagram"></svg></div>
+        </div>
+      </div>
+
+      <h3>Work and power</h3>
+      <div class="formula">work done W = force F × distance moved d &nbsp;&nbsp;·&nbsp;&nbsp; power P = work done / time<small>Pushing a wall that does not move does no work — distance must be in the direction of the force.</small></div>
+      <div class="lab">
+        <h4>Experiment 20 — Push the crate, climb the stairs</h4>
+        <p class="try">First push a crate along the floor. Then compare: lifting your own mass up stairs — same work, but doing it faster needs more power.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Pushing force <output id="oWorkF">200 N</output></label><input type="range" id="workF" min="0" max="500" step="10" value="200" aria-label="Force"></div>
+            <div class="ctrl"><label>Distance pushed <output id="oWorkD">6 m</output></label><input type="range" id="workD" min="0" max="20" step="0.5" value="6" aria-label="Distance"></div>
+            <div class="ctrl"><label>Time taken <output id="oWorkT">4 s</output></label><input type="range" id="workT" min="1" max="20" step="1" value="4" aria-label="Time"></div>
+            <div class="result">
+              <p>Work done W = F × d = <span class="big" id="workOut">1200 J</span></p>
+              <p>Power P = W / t = <span class="big" id="powerOut">300 W</span></p>
+              <p id="workNote"></p>
+            </div>
+          </div>
+          <div class="viz"><svg id="workSvg" viewBox="0 0 560 300" role="img" aria-label="Crate being pushed"></svg></div>
+        </div>
+      </div>
+      <div class="rw">
+        <div class="right"><h5>✓ Right</h5>Holding a heavy bag still: force, but no movement, so no work done on the bag (your muscles still use chemical energy internally).</div>
+        <div class="wrong"><h5>✗ Wrong</h5>“More powerful means more energy.” Power is energy <b>per second</b> — a powerful motor may simply finish the same job sooner.</div>
+      </div>
+      <div class="quiz" data-quiz="7"></div>
+    </div>
+  </section>
+
+  <!-- ================= 1.8 ================= -->
+  <section class="chapter" id="ch8">
+    <div class="ch-head" style="background:linear-gradient(120deg,#075985,#0284c7 55%,#38bdf8)">
+      <div class="num">1.8</div><h2>Pressure</h2>
+      <p>The same force can be gentle or deadly — it depends on the area it is spread over. Then: pressure in liquids and hydraulic machines.</p>
+      <div class="goals"><span>p = F / A</span><span>Liquid pressure</span><span>Hydraulics</span></div>
+    </div>
+    <div class="ch-body">
+      <h3>Words we need first</h3>
+      <div class="defs">
+        <div class="def"><b>Pressure</b><span>Force acting per unit area, at right angles (perpendicular) to the surface.</span></div>
+        <div class="def"><b>Pascal (Pa)</b><span>The unit of pressure: 1 Pa = 1 N/m². Atmospheric pressure ≈ 100 000 Pa = 100 kPa.</span></div>
+        <div class="def"><b>Area</b><span>The surface over which a force is spread, in m². Smaller area → greater pressure for the same force.</span></div>
+        <div class="def"><b>Density (ρ)</b><span>Mass per unit volume (from 1.4). Denser liquid → greater pressure at the same depth.</span></div>
+        <div class="def"><b>Piston</b><span>A close-fitting disc that slides inside a cylinder, pushing on a liquid.</span></div>
+        <div class="def"><b>Incompressible</b><span>Cannot be squashed into a smaller volume. Liquids are (almost) incompressible, so they transmit pressure.</span></div>
+      </div>
+      <div class="formula">pressure p = force F / area A<small>That is why a sharp knife cuts and a snowshoe stops you sinking.</small></div>
+
+      <div class="lab">
+        <h4>Experiment 21 — Pressure = F / A</h4>
+        <p class="try">A block presses on the ground. Change its weight and the area of its base — or tap a preset to feel the extremes.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="seg" id="presSeg">
+              <button type="button" data-f="600" data-a="0.04">Standing on two feet</button>
+              <button type="button" data-f="600" data-a="0.3">Snowshoes</button>
+              <button type="button" data-f="50" data-a="0.0001">Drawing pin tip</button>
+              <button type="button" data-f="20000" data-a="0.5">Tractor tyre</button>
+            </div>
+            <div class="ctrl"><label>Force <output id="oPresF">600 N</output></label><input type="range" id="presF" min="10" max="20000" step="10" value="600" aria-label="Force"></div>
+            <div class="ctrl"><label>Area <output id="oPresA">0.040 m²</output></label><input type="range" id="presA" min="0.0001" max="0.6" step="0.0001" value="0.04" aria-label="Area"></div>
+            <div class="result"><p>p = F / A = <span class="big" id="presOut">15 000 Pa</span></p><p id="presNote"></p></div>
+          </div>
+          <div class="viz"><svg id="presSvg" viewBox="0 0 460 320" role="img" aria-label="Block pressing on ground"></svg></div>
+        </div>
+      </div>
+
+      <h3>Pressure in liquids</h3>
+      <p class="lead">Liquid pressure grows with <b>depth</b> and with <b>density</b> — that is why dams are thickest at the bottom and why your ears hurt deep in a pool. The extra pressure at depth h is:</p>
+      <div class="formula">Δp = ρ × g × Δh<small>Δp = extra pressure (Pa), ρ = liquid density (kg/m³), g ≈ 10 N/kg, Δh = depth (m). Add atmospheric pressure (≈100 kPa) for the total.</small></div>
+      <div class="lab">
+        <h4>Experiment 22 — Dive deeper</h4>
+        <p class="try">Lower the pressure gauge. Change the liquid too — oil, water, or mercury (13 600 kg/m³).</p>
+        <div class="lab-grid">
+          <div>
+            <div class="seg" id="liqSeg">
+              <button type="button" data-rho="800">Oil · 800 kg/m³</button>
+              <button type="button" data-rho="1000" class="on">Water · 1000 kg/m³</button>
+              <button type="button" data-rho="13600">Mercury · 13 600 kg/m³</button>
+            </div>
+            <div class="ctrl"><label>Depth <output id="oLiqH">5.0 m</output></label><input type="range" id="liqH" min="0" max="20" step="0.5" value="5" aria-label="Depth"></div>
+            <div class="result">
+              <p>Extra pressure Δp = ρ g h = <span class="big" id="liqOut">50 kPa</span></p>
+              <p id="liqTotal"></p>
+            </div>
+          </div>
+          <div class="viz"><svg id="liqSvg" viewBox="0 0 460 340" role="img" aria-label="Pressure gauge at depth in a tank"></svg></div>
+        </div>
+      </div>
+
+      <h3>Hydraulic systems</h3>
+      <p class="lead">A liquid is incompressible, so pressure applied at one piston is <b>transmitted equally</b> to every part of the liquid. A small force on a small piston creates the same pressure under a big piston — but the big piston's area is larger, so the force it exerts is larger. Force is multiplied; the big piston moves a smaller distance, so no energy is created.</p>
+      <div class="formula">p = F₁ / A₁ = F₂ / A₂ &nbsp;&nbsp;→&nbsp;&nbsp; F₂ = F₁ × A₂ / A₁</div>
+      <div class="lab">
+        <h4>Experiment 23 — Hydraulic lift</h4>
+        <p class="try">Push the small piston and lift the car. Change the piston areas to change the force multiplication.</p>
+        <div class="lab-grid">
+          <div>
+            <div class="ctrl"><label>Pushing force F₁ <output id="oHydF1">200 N</output></label><input type="range" id="hydF1" min="50" max="1000" step="10" value="200" aria-label="Input force"></div>
+            <div class="ctrl"><label>Small piston area A₁ <output id="oHydA1">0.010 m²</output></label><input type="range" id="hydA1" min="0.002" max="0.05" step="0.001" value="0.01" aria-label="Small piston area"></div>
+            <div class="ctrl"><label>Large piston area A₂ <output id="oHydA2">0.50 m²</output></label><input type="range" id="hydA2" min="0.05" max="1" step="0.01" value="0.5" aria-label="Large piston area"></div>
+            <div class="result">
+              <p>Pressure in liquid = <span id="hydP">20 000 Pa</span></p>
+              <p>Lifting force F₂ = <span class="big" id="hydF2">10 000 N</span></p>
+              <p id="hydNote"></p>
+            </div>
+          </div>
+          <div class="viz"><svg id="hydSvg" viewBox="0 0 560 340" role="img" aria-label="Hydraulic lift diagram"></svg></div>
+        </div>
+      </div>
+      <div class="rw">
+        <div class="right"><h5>✓ Right</h5>Hydraulics multiply <b>force</b>, not energy: the large piston moves a proportionally smaller distance.</div>
+        <div class="wrong"><h5>✗ Wrong</h5>“Pressure is bigger at the big piston.” No — pressure is the same throughout; the <b>force</b> is bigger because the area is bigger.</div>
+      </div>
+      <div class="lab"><h4>Experiment 23b — The air is pushing on you</h4>
+<p class="try">Atmospheric pressure is about 100 000 Pa. That is a huge force on any surface — we do not feel it because air pushes from all sides. Change the area:</p>
+<div class="lab-grid"><div>
+<div class="ctrl"><label>Surface area <output id="oAtmA">0.010 m²</output></label><input type="range" id="atmA" min="0.001" max="1" step="0.001" value="0.01" aria-label="Surface area"></div>
+<div class="result"><p>Force from the air: <span class="big" id="atmOut"></span></p><p id="atmNote"></p></div></div>
+<div class="viz"><svg id="atmSvg" viewBox="0 0 460 240" role="img" aria-label="Atmospheric pressure arrows"></svg></div></div></div>
+<div class="quiz" data-quiz="8"></div>
+    </div>
+  </section>
+
+  <section class="final" id="finalScore">
+    <div class="kicker" style="letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:var(--gold)">Topic 1 complete</div>
+    <div class="score" id="finalScoreNum">0 / 24</div>
+    <p id="finalMsg">Answer the check questions at the end of every chapter and your score will appear here.</p>
+    <button class="btn" id="fsBtnFinal" type="button">⛶ &nbsp;Present in full screen</button>
+  </section>
+
+  <footer>IGCSE Physics 0625 · Topic 1: Motion, Forces and Energy · Interactive Book — every experiment runs live in this page.<span class="credit">Done by Mahmoud Khaled</span></footer>
+<div dir="rtl" lang="ar" style="text-align:center;margin:36px auto 10px;max-width:560px;padding:16px 22px;border-radius:999px;background:linear-gradient(135deg,#f5a623,#f06e28);color:#0a2540;font-size:1.7rem;font-weight:900;box-shadow:0 10px 26px rgba(240,110,40,.35);border:3px solid #fff3d6">الحمد لله رب العالمين</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id).value);
+const fmt=(x,d=0)=>x.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
+function bind(ids,fn){ids.forEach(id=>$(id).addEventListener("input",fn));fn();}
+function seg(id,fn){const el=$(id);el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  el.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(b);}));}
+const ink=()=>getComputedStyle(document.body).getPropertyValue("--ink").trim()||"#14213d";
+const muted=()=>getComputedStyle(document.body).getPropertyValue("--muted").trim()||"#5a6a86";
+function graph(cv,xmax,ymax,xlabel,ylabel){
+  const c=cv.getContext("2d"),W=cv.width,H=cv.height,L=72,R=24,T=26,B=58;
+  c.clearRect(0,0,W,H);c.font="600 17px system-ui";c.lineWidth=1;
+  const X=x=>L+(W-L-R)*x/xmax, Y=y=>H-B-(H-T-B)*y/ymax;
+  c.strokeStyle="rgba(120,140,180,.28)";c.fillStyle=muted();
+  for(let i=0;i<=5;i++){const gx=xmax*i/5,gy=ymax*i/5;
+    c.beginPath();c.moveTo(X(gx),T);c.lineTo(X(gx),H-B);c.stroke();
+    c.beginPath();c.moveTo(L,Y(gy));c.lineTo(W-R,Y(gy));c.stroke();
+    c.textAlign="center";c.fillText(fmt(gx,gx%1?1:0),X(gx),H-B+24);
+    c.textAlign="right";c.fillText(fmt(gy,gy%1?1:0),L-9,Y(gy)+6);}
+  c.strokeStyle=ink();c.lineWidth=2.4;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  c.fillStyle=ink();c.textAlign="center";c.fillText(xlabel,(L+W-R)/2,H-10);
+  c.save();c.translate(20,(T+H-B)/2);c.rotate(-Math.PI/2);c.fillText(ylabel,0,0);c.restore();
+  return{c,X,Y,W,H,L,R,T,B};
+}
+function line(g,pts,color,width){const c=g.c;c.strokeStyle=color;c.lineWidth=width||4;c.lineJoin="round";
+  c.beginPath();pts.forEach((p,i)=>i?c.lineTo(g.X(p[0]),g.Y(p[1])):c.moveTo(g.X(p[0]),g.Y(p[1])));c.stroke();}
+function dot(g,x,y,color){const c=g.c;c.fillStyle=color;c.beginPath();c.arc(g.X(x),g.Y(y),6,0,7);c.fill();
+  c.strokeStyle="#fff";c.lineWidth=2;c.stroke();}
+
+/* ---------- 1.1 ruler ---------- */
+let eyePos=0;
+function drawRuler(){
+  const len=num("rulerLen");$("oRulerLen").textContent=len.toFixed(1)+" cm";
+  const x0=45,px=32,endX=x0+len*px,reading=len-eyePos*0.6,readX=x0+reading*px;
+  const eyeX=endX+eyePos*95;
+  let ticks="";
+  for(let i=0;i<=15;i++){const x=x0+i*px;ticks+='<line x1="'+x+'" y1="150" x2="'+x+'" y2="172" stroke="#8a6d1f" stroke-width="2"/>'+
+    '<text x="'+x+'" y="192" text-anchor="middle" font-size="14" fill="currentColor">'+i+'</text>';
+    if(i<15)ticks+='<line x1="'+(x+16)+'" y1="150" x2="'+(x+16)+'" y2="163" stroke="#8a6d1f"/>';}
+  $("rulerSvg").innerHTML=
+   '<rect x="30" y="150" width="500" height="52" rx="6" fill="#f7d774" stroke="#c9a227"/>'+ticks+
+   '<text x="520" y="222" text-anchor="end" font-size="13" fill="currentColor">cm</text>'+
+   '<rect x="'+x0+'" y="98" width="'+(len*px)+'" height="52" rx="5" fill="#2563eb"/>'+
+   '<text x="'+(x0+len*px/2)+'" y="130" text-anchor="middle" fill="#fff" font-weight="700">block</text>'+
+   '<line x1="'+endX+'" y1="88" x2="'+endX+'" y2="150" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>'+
+   '<line x1="'+eyeX+'" y1="42" x2="'+readX+'" y2="152" stroke="'+(eyePos===0?"#0e9f6e":"#e02424")+'" stroke-width="2.5"/>'+
+   '<circle cx="'+eyeX+'" cy="34" r="17" fill="#fff" stroke="currentColor" stroke-width="2.5"/>'+
+   '<circle cx="'+eyeX+'" cy="34" r="6.5" fill="#14213d"/>'+
+   '<text x="'+eyeX+'" y="14" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">eye</text>';
+  $("rulerReading").textContent=reading.toFixed(1)+" cm";
+  const fb=$("rulerFb");
+  if(eyePos===0){fb.className="feedback show good";fb.textContent="✓ Correct. Looking straight down, the line of sight meets the scale at the true end of the block: "+len.toFixed(1)+" cm.";
+    $("rulerNote").textContent="True length = "+len.toFixed(1)+" cm. No parallax error.";}
+  else{fb.className="feedback show bad";fb.textContent="✗ Parallax error! From an angle, your line of sight crosses the scale at "+reading.toFixed(1)+" cm — but the block is really "+len.toFixed(1)+" cm long.";
+    $("rulerNote").textContent="True length = "+len.toFixed(1)+" cm, but you read "+reading.toFixed(1)+" cm.";}
+}
+seg("eyeSeg",b=>{eyePos=parseInt(b.dataset.eye,10);drawRuler();});
+bind(["rulerLen"],drawRuler);
+
+/* ---------- 1.1 cylinder ---------- */
+let menChoice=null;
+function drawCyl(){
+  const vol=num("cylVol");$("oCylVol").textContent=vol+" cm³";
+  const bot=282,top=42,px=(bot-top)/100;
+  const bottomY=bot-vol*px;          // bottom of meniscus = true level
+  const edgeY=bottomY-9;              // top edge of curve sits 9px higher
+  let ticks="";
+  for(let i=0;i<=100;i+=10){const ty=bot-i*px;ticks+='<line x1="206" y1="'+ty+'" x2="220" y2="'+ty+'" stroke="currentColor" stroke-width="1.6"/>'+
+    '<text x="226" y="'+(ty+5)+'" font-size="13" fill="currentColor">'+i+'</text>';}
+  const eyeY=menChoice==="top"?edgeY:menChoice==="bottom"?bottomY:null;
+  const lineCol=menChoice==="bottom"?"#0e9f6e":"#e02424";
+  $("cylSvg").innerHTML=
+   '<path d="M116 '+top+' L116 '+bot+' Q116 296 134 296 L188 296 Q206 296 206 '+bot+' L206 '+top+'" fill="none" stroke="#7dd3fc" stroke-width="4"/>'+
+   '<path d="M120 '+edgeY+' Q161 '+(bottomY+9)+' 202 '+edgeY+' L202 '+bot+' L120 '+bot+' Z" fill="#38bdf8" opacity="0.75"/>'+
+   '<path d="M120 '+edgeY+' Q161 '+(bottomY+9)+' 202 '+edgeY+'" fill="none" stroke="#0369a1" stroke-width="3"/>'+ticks+
+   '<text x="252" y="34" font-size="13" fill="currentColor">cm³</text>'+
+   '<circle cx="161" cy="'+bottomY+'" r="4" fill="#0369a1"/>'+
+   (eyeY!==null?
+     '<line x1="52" y1="'+eyeY+'" x2="206" y2="'+eyeY+'" stroke="'+lineCol+'" stroke-width="2.5" stroke-dasharray="6 4"/>'+
+     '<circle cx="38" cy="'+eyeY+'" r="15" fill="#fff" stroke="currentColor" stroke-width="2.5"/>'+
+     '<circle cx="38" cy="'+eyeY+'" r="5.5" fill="#14213d"/>'+
+     '<text x="38" y="'+(eyeY-24)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">eye</text>'+
+     '<text x="161" y="'+(eyeY-14)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="'+lineCol+'">'+(menChoice==="bottom"?"eye level = bottom of meniscus":"eye level = top edge ✗")+'</text>'
+   :'<text x="161" y="316" text-anchor="middle" font-size="13" fill="currentColor">put your eye level with the bottom of the curve</text>');
+  const fb=$("cylFb");
+  if(menChoice==="bottom"){$("cylReading").textContent=vol+" cm³";$("cylNote").textContent="Your eye is level with the bottom of the meniscus, so the sight line meets the scale at the true level.";
+    fb.className="feedback show good";fb.textContent="✓ Correct reading: "+vol+" cm³. Eye level with the bottom of the curve — no parallax.";}
+  else if(menChoice==="top"){$("cylReading").textContent="≈ "+(vol+4)+" cm³";$("cylNote").textContent="Eye level with the top edge: the sight line meets the scale above the true level.";
+    fb.className="feedback show bad";fb.textContent="✗ Too high by about 4 cm³. Lower your eye until it is level with the bottom of the meniscus.";}
+  else{$("cylReading").textContent="—";$("cylNote").textContent="Choose where you read.";fb.className="feedback";}
+}
+seg("menSeg",b=>{menChoice=b.dataset.men;drawCyl();});
+bind(["cylVol"],drawCyl);
+
+/* ---------- 1.1 pendulum ---------- */
+let pendPhase=0,pendLast=performance.now();
+function pendUpdate(){
+  const L=num("pendL"),T=2*Math.PI*Math.sqrt(L/10);
+  $("oPendL").textContent=L.toFixed(2)+" m";
+  $("pendT").textContent=T.toFixed(2)+" s";
+  $("pend20").textContent="Time for 20 oscillations = 20 × "+T.toFixed(2)+" = "+(20*T).toFixed(1)+" s. Timing 20 and dividing gives a far better period than timing one swing.";
+  $("pendFreq").textContent="Frequency f = 1 / T = "+(1/T).toFixed(2)+" Hz.";
+  return T;
+}
+bind(["pendL"],pendUpdate);
+(function pendLoop(now){
+  const L=num("pendL"),T=2*Math.PI*Math.sqrt(L/10);
+  pendPhase+=Math.min(0.05,(now-pendLast)/1000)*2*Math.PI/T;pendLast=now;
+  const ang=0.48*Math.cos(pendPhase),lenPx=90+L*130,cx=180,cy=36;
+  const bx=cx+lenPx*Math.sin(ang),by=cy+lenPx*Math.cos(ang);
+  $("pendSvg").innerHTML=
+   '<rect x="60" y="18" width="240" height="14" rx="4" fill="#64748b"/>'+
+   '<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy+lenPx+34)+'" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/>'+
+   '<line x1="'+cx+'" y1="'+cy+'" x2="'+bx+'" y2="'+by+'" stroke="currentColor" stroke-width="2.5"/>'+
+   '<circle cx="'+bx+'" cy="'+by+'" r="24" fill="#2563eb"/><circle cx="'+(bx-8)+'" cy="'+(by-8)+'" r="7" fill="#93c5fd"/>'+
+   '<text x="180" y="292" text-anchor="middle" font-size="14" fill="currentColor">L = '+L.toFixed(2)+' m · T = '+T.toFixed(2)+' s</text>';
+  requestAnimationFrame(pendLoop);
+})(performance.now());
+
+/* ---------- 1.1 vectors ---------- */
+function drawVec(){
+  const f1=num("vec1"),f2=num("vec2"),R=Math.hypot(f1,f2),ang=R?Math.atan2(f2,f1)*180/Math.PI:0;
+  $("oVec1").textContent=f1.toFixed(1)+" N";$("oVec2").textContent=f2.toFixed(1)+" N";
+  $("vecR").textContent=R.toFixed(1)+" N";
+  $("vecAng").textContent=R?("Direction: "+ang.toFixed(0)+"° north of east. Adding the numbers would give "+(f1+f2).toFixed(1)+" N — wrong, because direction matters."):"Both forces are zero, so the resultant is zero.";
+  const ox=64,oy=272,s=22,x1=ox+f1*s,y2=oy-f2*s;
+  const arrow=(x,y,dx,dy,color,w,dash)=>'<line x1="'+x+'" y1="'+y+'" x2="'+(x+dx)+'" y2="'+(y+dy)+'" stroke="'+color+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="6 5"':'')+' marker-end="url(#ah)"/>';
+  $("vecSvg").innerHTML='<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="context-stroke"/></marker></defs>'+
+   '<line x1="'+ox+'" y1="'+oy+'" x2="350" y2="'+oy+'" stroke="currentColor" opacity="0.35"/>'+
+   '<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="30" stroke="currentColor" opacity="0.35"/>'+
+   '<text x="336" y="'+(oy+22)+'" font-size="14" fill="currentColor">east</text><text x="'+(ox-8)+'" y="24" font-size="14" fill="currentColor">north</text>'+
+   (f1>0?arrow(ox,oy,f1*s,0,"#2563eb",4):"")+(f2>0?arrow(ox,oy,0,-f2*s,"#0891b2",4):"")+
+   (f1>0&&f2>0?arrow(x1,oy,0,-f2*s,"#94a3b8",2.5,true)+arrow(ox,y2,f1*s,0,"#94a3b8",2.5,true):"")+
+   (R>0?arrow(ox,oy,f1*s,-f2*s,"#dc2626",5):"")+
+   '<circle cx="'+ox+'" cy="'+oy+'" r="6" fill="currentColor"/>'+
+   '<text x="'+(ox+f1*s/2)+'" y="'+(oy+24)+'" text-anchor="middle" font-weight="700" fill="#2563eb">F₁ = '+f1.toFixed(1)+' N</text>'+
+   '<text x="'+(ox+12)+'" y="'+(oy-f2*s/2)+'" font-weight="700" fill="#0891b2">F₂ = '+f2.toFixed(1)+' N</text>'+
+   (R>0?'<text x="'+(ox+f1*s/2+14)+'" y="'+(oy-f2*s/2-10)+'" font-weight="800" fill="#dc2626">R = '+R.toFixed(1)+' N</text>':"");
+}
+bind(["vec1","vec2"],drawVec);
+
+/* ---------- 1.2 distance-time ---------- */
+function drawDT(){
+  const v1=num("dtV1"),t1=num("dtT1"),rest=num("dtRest"),v2=num("dtV2"),t2=num("dtT2");
+  $("oDtV1").textContent=v1+" m/s";$("oDtT1").textContent=t1+" s";$("oDtRest").textContent=rest+" s";
+  $("oDtV2").textContent=v2+" m/s";$("oDtT2").textContent=t2+" s";
+  const d1=v1*t1,d2=v2*t2,total=t1+rest+t2,dist=d1+d2;
+  const g=graph($("dtCanvas"),Math.max(10,total*1.08),Math.max(20,dist*1.15),"time / s","distance / m");
+  line(g,[[0,0],[t1,d1]],"#0891b2",5);
+  line(g,[[t1,d1],[t1+rest,d1]],"#94a3b8",5);
+  line(g,[[t1+rest,d1],[total,dist]],"#2563eb",5);
+  dot(g,t1,d1,"#0891b2");dot(g,total,dist,"#2563eb");
+  const c=g.c;c.font="700 17px system-ui";c.fillStyle="#0891b2";c.textAlign="left";
+  c.fillText("gradient = "+v1+" m/s",g.X(t1/2)+8,g.Y(d1/2)-10);
+  if(rest>0){c.fillStyle=muted();c.fillText("at rest",g.X(t1+rest/2)-24,g.Y(d1)-12);}
+  c.fillStyle="#2563eb";c.fillText("gradient = "+v2+" m/s",g.X(t1+rest+t2/2)+8,g.Y(d1+d2/2)-10);
+  $("dtOut").textContent="Stage 1: "+v1+" × "+t1+" = "+d1+" m. Rest: "+rest+" s. Stage 2: "+v2+" × "+t2+" = "+d2+" m. Total "+dist+" m in "+total+" s.";
+  $("dtAvg").textContent=(dist/total).toFixed(1)+" m/s";
+}
+bind(["dtV1","dtT1","dtRest","dtV2","dtT2"],drawDT);
+
+/* ---------- 1.2 speed-time ---------- */
+function drawST(){
+  const u=num("stU"),v=num("stV"),t=num("stT"),a=(v-u)/t,dist=(u+v)/2*t;
+  $("oStU").textContent=u+" m/s";$("oStV").textContent=v+" m/s";$("oStT").textContent=t+" s";
+  const g=graph($("stCanvas"),Math.max(5,t*1.15),Math.max(10,Math.max(u,v)*1.2),"time / s","speed / m/s");
+  const c=g.c;c.fillStyle="rgba(8,145,178,.22)";c.beginPath();
+  c.moveTo(g.X(0),g.Y(0));c.lineTo(g.X(0),g.Y(u));c.lineTo(g.X(t),g.Y(v));c.lineTo(g.X(t),g.Y(0));c.closePath();c.fill();
+  line(g,[[0,u],[t,v]],"#0891b2",5);dot(g,0,u,"#0891b2");dot(g,t,v,"#dc2626");
+  c.font="700 17px system-ui";c.fillStyle=ink();c.textAlign="center";
+  c.fillText("area = distance = "+fmt(dist)+" m",g.X(t/2),g.Y(Math.min(u,v)/2+Math.max(u,v)*0.12));
+  $("stAcc").textContent=a.toFixed(1)+" m/s²"+(a<0?" (deceleration)":a===0?" (constant speed)":"");
+  $("stDist").textContent="Distance = area under graph = ½(u + v) × t = ½("+u+" + "+v+") × "+t+" = "+fmt(dist)+" m.";
+}
+bind(["stU","stV","stT"],drawST);
+
+/* ---------- 1.2 terminal velocity ---------- */
+let tvAnim=null;
+function tvModel(){const m=num("tvM"),A=num("tvA");return{m,A,vt:Math.sqrt(m*10/(1.2*A))};}
+function tvCurve(vt){const pts=[];let v=0;const dt=0.02;
+  for(let t=0;t<=8.001;t+=dt){pts.push([t,v]);v+=10*(1-(v/vt)*(v/vt))*dt;}return pts;}
+function drawTV(progress){
+  const{m,A,vt}=tvModel();
+  $("oTvM").textContent=m+" kg";$("oTvA").textContent=A+" m²";
+  $("tvW").textContent=fmt(m*10)+" N";$("tvOut").textContent=vt.toFixed(1)+" m/s";
+  $("tvNote").textContent="At "+vt.toFixed(1)+" m/s, air resistance = weight ("+fmt(m*10)+" N), resultant force = 0, so acceleration = 0. Heavier crate → faster fall. Bigger parachute → slower fall.";
+  const g=graph($("tvCanvas"),8,Math.max(12,vt*1.25),"time / s","speed / m/s");
+  const c=g.c;c.strokeStyle="#dc2626";c.lineWidth=2;c.setLineDash([7,6]);
+  c.beginPath();c.moveTo(g.X(0),g.Y(vt));c.lineTo(g.X(8),g.Y(vt));c.stroke();c.setLineDash([]);
+  c.fillStyle="#dc2626";c.font="700 17px system-ui";c.textAlign="right";
+  c.fillText("terminal velocity "+vt.toFixed(1)+" m/s",g.X(7.95),g.Y(vt)-10);
+  const pts=tvCurve(vt),n=progress===undefined?pts.length:Math.max(2,Math.floor(pts.length*progress));
+  line(g,pts.slice(0,n),"#0891b2",5);
+  const last=pts[n-1];dot(g,last[0],last[1],"#0891b2");
+  c.fillStyle=ink();c.textAlign="left";c.fillText("accelerating: weight > drag",g.X(0.25),g.Y(vt*0.55));
+}
+bind(["tvM","tvA"],()=>{if(tvAnim)cancelAnimationFrame(tvAnim);drawTV();});
+$("tvDrop").addEventListener("click",()=>{
+  if(tvAnim)cancelAnimationFrame(tvAnim);const t0=performance.now();
+  const step=now=>{const p=Math.min(1,(now-t0)/3200);drawTV(p);if(p<1)tvAnim=requestAnimationFrame(step);};
+  tvAnim=requestAnimationFrame(step);
+});
+
+/* ---------- 1.3 mass & weight ---------- */
+let planetG=10,planetName="Earth";
+const planetColors={"the Moon":"#cbd5e1","Mars":"#e07856","Earth":"#38bdf8","Jupiter":"#e8b07d"};
+function drawPlanet(){
+  const m=num("massSlider"),W=m*planetG;
+  $("oMass").textContent=m+" kg";$("massOut").textContent=m+" kg";
+  $("planetName").textContent=planetName;$("weightOut").textContent=fmt(W)+" N";
+  $("weightNote").textContent=planetName==="Earth"?"On Earth, weight in newtons is about ten times the mass in kilograms.":
+    "Same "+m+" kg of matter — but g on "+planetName+" is "+planetG+" N/kg, so the pull is "+(planetG>10?"far stronger":"far weaker")+".";
+  const arrowLen=26+planetG*4.4,barW=300*(planetG/25);
+  $("planetSvg").innerHTML=
+   '<circle cx="330" cy="78" r="52" fill="'+planetColors[planetName]+'"/>'+
+   '<text x="330" y="84" text-anchor="middle" font-weight="800" fill="#14213d" font-size="15">'+planetName.replace("the ","")+'</text>'+
+   '<rect x="70" y="52" width="104" height="76" rx="8" fill="#7c3aed"/>'+
+   '<text x="122" y="86" text-anchor="middle" fill="#fff" font-weight="800">'+m+' kg</text>'+
+   '<text x="122" y="108" text-anchor="middle" fill="#e9d5ff" font-size="13">mass</text>'+
+   '<line x1="122" y1="132" x2="122" y2="'+(132+arrowLen)+'" stroke="#dc2626" stroke-width="6" marker-end="url(#ah3)"/>'+
+   '<defs><marker id="ah3" markerWidth="9" markerHeight="9" refX="5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#dc2626"/></marker></defs>'+
+   '<text x="140" y="'+(140+arrowLen/2)+'" font-weight="800" fill="#dc2626">weight '+fmt(W)+' N</text>'+
+   '<text x="40" y="262" font-size="14" fill="currentColor">mass (same everywhere)</text>'+
+   '<rect x="40" y="270" width="300" height="16" rx="8" fill="#7c3aed"/>'+
+   '<text x="40" y="300" font-size="14" fill="currentColor">weight here (vs Jupiter)</text>'+
+   '<rect x="40" y="306" width="'+Math.max(6,barW)+'" height="0" fill="none"/>'+
+   '<rect x="40" y="304" width="300" height="0" fill="none"/>';
+  $("planetSvg").setAttribute("viewBox","0 0 420 340");
+  $("planetSvg").innerHTML+='<rect x="40" y="306" width="300" height="14" rx="7" fill="rgba(120,140,180,.3)"/>'+
+   '<rect x="40" y="306" width="'+Math.max(8,barW)+'" height="14" rx="7" fill="#dc2626"/>';
+}
+seg("planetSeg",b=>{planetG=parseFloat(b.dataset.g);planetName=b.dataset.name;drawPlanet();});
+bind(["massSlider"],drawPlanet);
+
+/* ---------- 1.4 density ---------- */
+function drawDensity(){
+  const m=num("denM"),v=num("denV"),rho=m/v;
+  $("oDenM").textContent=m+" g";$("oDenV").textContent=v+" cm³";
+  $("denOut").textContent=rho.toFixed(2)+" g/cm³";
+  const verdict=rho<0.995?"floats":rho>1.005?"sinks":"hovers (neutral buoyancy)";
+  $("denNote").textContent="Water is 1.00 g/cm³, so this block "+verdict+"."+
+    (rho<0.995?" About "+Math.round(rho*100)+"% of it sits below the surface.":rho>1.005?" Its weight beats the maximum upthrust.":" Its density matches water exactly.");
+  const waterY=104,bot=282,bh=74,bw=110+Math.cbrt(v)*9;
+  let top;
+  if(rho<0.995)top=waterY-(1-rho)*bh;else if(rho>1.005)top=bot-bh;else top=waterY+46;
+  $("tankSvg").innerHTML=
+   '<rect x="60" y="60" width="300" height="232" rx="8" fill="none" stroke="#7dd3fc" stroke-width="4"/>'+
+   '<rect x="64" y="'+waterY+'" width="292" height="'+(bot-waterY+6)+'" fill="#38bdf8" opacity="0.5"/>'+
+   '<line x1="64" y1="'+waterY+'" x2="356" y2="'+waterY+'" stroke="#0369a1" stroke-width="3"/>'+
+   '<rect x="'+(210-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+bh+'" rx="7" fill="#0e9f6e" stroke="#065f46" stroke-width="2"/>'+
+   '<text x="210" y="'+(top+bh/2+6)+'" text-anchor="middle" fill="#fff" font-weight="800">'+rho.toFixed(2)+' g/cm³</text>'+
+   '<text x="210" y="316" text-anchor="middle" font-weight="800" font-size="16" fill="currentColor">'+
+     (rho<0.995?"FLOATS ✓":rho>1.005?"SINKS ↓":"HOVERS")+'</text>'+
+   '<text x="70" y="92" font-size="13" fill="currentColor">water 1.00 g/cm³</text>';
+}
+seg("matSeg",b=>{$("denM").value=b.dataset.m;$("denV").value=b.dataset.v;drawDensity();});
+bind(["denM","denV"],drawDensity);
+
+/* ---------- 1.4 displacement ---------- */
+function drawDisp(){
+  const v=num("dispV"),level=50+v;
+  $("oDispV").textContent=v+" cm³";$("dispLevel").textContent=level+" cm³";
+  $("dispCalc").textContent="Stone volume = "+level+" − 50 = "+v+" cm³. Density = 78 / "+v+" = "+(78/v).toFixed(2)+" g/cm³.";
+  const bot=282,top=42,px=(bot-top)/100,y=bot-level*px,y0=bot-50*px;
+  let ticks="";
+  for(let i=0;i<=100;i+=10){const ty=bot-i*px;ticks+='<line x1="216" y1="'+ty+'" x2="232" y2="'+ty+'" stroke="currentColor" stroke-width="1.6"/>'+
+    '<text x="240" y="'+(ty+5)+'" font-size="13" fill="currentColor">'+i+'</text>';}
+  $("dispSvg").innerHTML=
+   '<path d="M124 '+top+' L124 '+bot+' Q124 296 142 296 L202 296 Q216 296 216 '+bot+' L216 '+top+'" fill="none" stroke="#7dd3fc" stroke-width="4"/>'+
+   '<rect x="128" y="'+y+'" width="84" height="'+(bot-y)+'" fill="#38bdf8" opacity="0.65"/>'+
+   '<ellipse cx="170" cy="'+(bot-22)+'" rx="30" ry="21" fill="#78716c"/><ellipse cx="158" cy="'+(bot-30)+'" rx="11" ry="7" fill="#a8a29e"/>'+
+   '<line x1="80" y1="'+y0+'" x2="216" y2="'+y0+'" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>'+
+   '<text x="76" y="'+(y0+5)+'" text-anchor="end" font-size="13" fill="currentColor">50</text>'+
+   '<line x1="80" y1="'+y+'" x2="216" y2="'+y+'" stroke="#0e9f6e" stroke-width="2.5"/>'+
+   '<text x="76" y="'+(y+5)+'" text-anchor="end" font-size="13" font-weight="700" fill="#0e9f6e">'+level+'</text>'+ticks+
+   '<text x="170" y="316" text-anchor="middle" font-size="13" fill="currentColor">rise = '+v+' cm³</text>';
+}
+bind(["dispV"],drawDisp);
+</script>
+<script>
+"use strict";
+/* vehicle drawn facing RIGHT: long bonnet + headlight at the front (right), short boot + red tail light at the back (left) */
+function carSVG(x,y,w,color){
+  const h=w*0.34;
+  return '<g transform="translate('+x+','+y+')">'
+   +'<path d="M4 '+(h*0.72)+' L4 '+(h*0.48)+' Q4 '+(h*0.36)+' '+(w*0.10)+' '+(h*0.34)
+   +' L'+(w*0.24)+' '+(h*0.32)+' L'+(w*0.36)+' '+(h*0.06)+' Q'+(w*0.40)+' 0 '+(w*0.48)+' 0 L'+(w*0.64)+' 0 Q'+(w*0.70)+' 0 '+(w*0.76)+' '+(h*0.30)
+   +' L'+(w*0.95)+' '+(h*0.40)+' Q'+w+' '+(h*0.44)+' '+w+' '+(h*0.58)+' L'+w+' '+(h*0.72)+' Z" fill="'+color+'"/>'
+   +'<path d="M'+(w*0.40)+' '+(h*0.28)+' L'+(w*0.48)+' '+(h*0.07)+' L'+(w*0.55)+' '+(h*0.07)+' L'+(w*0.55)+' '+(h*0.28)+' Z" fill="#bae6fd"/>'
+   +'<path d="M'+(w*0.59)+' '+(h*0.28)+' L'+(w*0.59)+' '+(h*0.07)+' L'+(w*0.65)+' '+(h*0.07)+' L'+(w*0.72)+' '+(h*0.28)+' Z" fill="#bae6fd"/>'
+   +'<rect x="'+(w*0.945)+'" y="'+(h*0.44)+'" width="'+(w*0.05)+'" height="'+(h*0.14)+'" rx="3" fill="#fde047"/>'
+   +'<rect x="2" y="'+(h*0.44)+'" width="'+(w*0.035)+'" height="'+(h*0.14)+'" rx="3" fill="#ef4444"/>'
+   +'<circle cx="'+(w*0.22)+'" cy="'+(h*0.76)+'" r="'+(h*0.24)+'" fill="#1f2937"/><circle cx="'+(w*0.22)+'" cy="'+(h*0.76)+'" r="'+(h*0.11)+'" fill="#d1d5db"/>'
+   +'<circle cx="'+(w*0.78)+'" cy="'+(h*0.76)+'" r="'+(h*0.24)+'" fill="#1f2937"/><circle cx="'+(w*0.78)+'" cy="'+(h*0.76)+'" r="'+(h*0.11)+'" fill="#d1d5db"/></g>';
+}
+function truckSVG(x,y,w,color){
+  const h=w*0.42;
+  return '<g transform="translate('+x+','+y+')">'
+   +'<rect x="0" y="0" width="'+(w*0.62)+'" height="'+(h*0.72)+'" rx="5" fill="'+color+'"/>'
+   +'<path d="M'+(w*0.64)+' '+(h*0.72)+' L'+(w*0.64)+' '+(h*0.16)+' L'+(w*0.80)+' '+(h*0.16)+' L'+(w*0.97)+' '+(h*0.46)
+   +' Q'+w+' '+(h*0.52)+' '+w+' '+(h*0.62)+' L'+w+' '+(h*0.72)+' Z" fill="#334155"/>'
+   +'<path d="M'+(w*0.67)+' '+(h*0.40)+' L'+(w*0.67)+' '+(h*0.20)+' L'+(w*0.79)+' '+(h*0.20)+' L'+(w*0.90)+' '+(h*0.40)+' Z" fill="#bae6fd"/>'
+   +'<rect x="'+(w*0.95)+'" y="'+(h*0.52)+'" width="'+(w*0.045)+'" height="'+(h*0.13)+'" rx="3" fill="#fde047"/>'
+   +'<rect x="2" y="'+(h*0.52)+'" width="'+(w*0.03)+'" height="'+(h*0.13)+'" rx="3" fill="#ef4444"/>'
+   +'<circle cx="'+(w*0.16)+'" cy="'+(h*0.80)+'" r="'+(h*0.20)+'" fill="#1f2937"/><circle cx="'+(w*0.16)+'" cy="'+(h*0.80)+'" r="'+(h*0.09)+'" fill="#d1d5db"/>'
+   +'<circle cx="'+(w*0.48)+'" cy="'+(h*0.80)+'" r="'+(h*0.20)+'" fill="#1f2937"/><circle cx="'+(w*0.48)+'" cy="'+(h*0.80)+'" r="'+(h*0.09)+'" fill="#d1d5db"/>'
+   +'<circle cx="'+(w*0.82)+'" cy="'+(h*0.80)+'" r="'+(h*0.20)+'" fill="#1f2937"/><circle cx="'+(w*0.82)+'" cy="'+(h*0.80)+'" r="'+(h*0.09)+'" fill="#d1d5db"/></g>';
+}
+
+/* ---------- 1.5 spring ---------- */
+function drawSpring(){
+  const F=num("sprF"),k=num("sprK");
+  const xLin=F/k, x=F<=8?xLin:8/k+(F-8)/(k*0.45); /* beyond limit: stretches extra */
+  $("oSprF").textContent=F.toFixed(1)+" N";$("oSprK").textContent=k+" N/m";
+  $("sprX").textContent=(x*100).toFixed(1)+" cm";
+  $("sprNote").textContent=F<=8?("Hooke's law obeyed: x = "+F.toFixed(1)+" / "+k+" = "+x.toFixed(3)+" m. Gradient of the graph = k = "+k+" N/m.")
+    :"⚠ Past the limit of proportionality (8 N): the graph curves, extension grows faster, and the spring will not return to its original length.";
+  const topY=34,coilLen=70+Math.min(150,x*420),coils=9;let pts="150,"+topY;
+  for(let i=1;i<coils*2;i++)pts+=" "+(150+(i%2?26:-26))+","+(topY+coilLen*i/(coils*2));
+  pts+=" 150,"+(topY+coilLen);
+  const bw=54+F*4;
+  $("sprSvg").innerHTML='<rect x="60" y="16" width="180" height="14" rx="4" fill="#64748b"/>'+
+   '<polyline points="'+pts+'" fill="none" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/>'+
+   '<rect x="'+(150-bw/2)+'" y="'+(topY+coilLen+6)+'" width="'+bw+'" height="44" rx="7" fill="#334155"/>'+
+   '<text x="150" y="'+(topY+coilLen+34)+'" text-anchor="middle" fill="#fff" font-weight="800">'+F.toFixed(1)+' N</text>'+
+   '<text x="150" y="292" text-anchor="middle" font-size="14" fill="currentColor">extension = '+(x*100).toFixed(1)+' cm</text>';
+  const xMax=Math.max(16,(12/k)*100*1.25);
+  const g=graph($("sprCanvas"),xMax,13,"extension / cm","load / N");
+  const ptsG=[];for(let f=0;f<=12.01;f+=0.25){const xx=(f<=8?f/k:8/k+(f-8)/(k*0.45))*100;ptsG.push([xx,f]);}
+  line(g,ptsG,"#ea580c",5);dot(g,x*100,F,"#dc2626");
+  const c=g.c;c.font="700 16px system-ui";c.fillStyle="#dc2626";c.textAlign="left";
+  c.fillText("limit of proportionality",g.X(8/k*100)+10,g.Y(8)-8);
+  c.fillStyle=ink();c.fillText("straight line: F ∝ x",g.X(xMax*0.04),g.Y(11.6));
+}
+bind(["sprF","sprK"],drawSpring);
+
+/* ---------- 1.5 resultant ---------- */
+function drawRes(){
+  const L=num("resL"),R=num("resR"),net=R-L;
+  $("oResL").textContent=L+" N";$("oResR").textContent=R+" N";
+  $("resOut").textContent=Math.abs(net)+" N "+(net>0?"→":net<0?"←":"(balanced)");
+  $("resNote").textContent=net===0?"Resultant force = 0: the crate's motion does not change. If it was still, it stays still; if moving, it keeps constant velocity."
+    :"The crate accelerates to the "+(net>0?"right":"left")+". Resultant = "+Math.max(L,R)+" − "+Math.min(L,R)+" = "+Math.abs(net)+" N.";
+  const cx=260,al=L*0.24,ar=R*0.24;
+  const arrow=(x1,x2,y,color,label)=>x1===x2?"":'<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+color+'" stroke-width="6" marker-end="url(#ah5)"/>'+
+    '<text x="'+((x1+x2)/2)+'" y="'+(y-14)+'" text-anchor="middle" font-weight="800" fill="'+color+'">'+label+'</text>';
+  $("resSvg").innerHTML='<defs><marker id="ah5" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="context-stroke"/></marker></defs>'+
+   '<line x1="20" y1="196" x2="500" y2="196" stroke="currentColor" stroke-width="3"/>'+
+   '<rect x="'+(cx-52)+'" y="104" width="104" height="92" rx="8" fill="#b45309"/>'+
+   '<path d="M'+(cx-52)+' 104 L'+(cx+52)+' 196 M'+(cx+52)+' 104 L'+(cx-52)+' 196" stroke="#92400e" stroke-width="5"/>'+
+   arrow(cx-56,cx-56-al,128,"#2563eb",L+" N")+arrow(cx+56,cx+56+ar,128,"#dc2626",R+" N")+
+   (net!==0?arrow(cx,cx+net*0.24,232,"#0e9f6e","resultant "+Math.abs(net)+" N"):'<text x="'+cx+'" y="240" text-anchor="middle" font-weight="800" fill="#0e9f6e">resultant = 0 N ✓</text>');
+}
+bind(["resL","resR"],drawRes);
+
+/* ---------- 1.5 moments beam ---------- */
+function drawBeam(){
+  const ml=num("beamML"),dl=num("beamDL"),mr=num("beamMR"),dr=num("beamDR");
+  $("oBeamML").textContent=ml+" kg";$("oBeamDL").textContent=dl.toFixed(2)+" m";
+  $("oBeamMR").textContent=mr+" kg";$("oBeamDR").textContent=dr.toFixed(2)+" m";
+  const momL=ml*10*dl,momR=mr*10*dr,diff=momR-momL;
+  $("beamOut").textContent="Anticlockwise moment = "+(ml*10)+" N × "+dl.toFixed(2)+" m = "+momL.toFixed(0)+" N m. Clockwise moment = "+(mr*10)+" N × "+dr.toFixed(2)+" m = "+momR.toFixed(0)+" N m.";
+  $("beamVerdict").textContent=Math.abs(diff)<0.6?"Balanced ✓":(diff>0?"Tips clockwise ↻":"Tips anticlockwise ↺");
+  $("beamVerdict").style.color=Math.abs(diff)<0.6?"var(--good)":"var(--bad)";
+  const ang=Math.max(-13,Math.min(13,diff*0.22)),px=205,cx=280,cy=150;
+  const box=(dist,mass,color,label)=>{const s=34+mass*4.5,x=cx+dist*px;
+    return '<rect x="'+(x-s/2)+'" y="'+(cy-8-s)+'" width="'+s+'" height="'+s+'" rx="6" fill="'+color+'"/>'+
+    '<text x="'+x+'" y="'+(cy-8-s/2+5)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">'+label+'</text>';};
+  $("beamSvg").innerHTML=
+   '<g transform="rotate('+ang+' '+cx+' '+cy+')">'+
+   '<rect x="'+(cx-235)+'" y="'+(cy-8)+'" width="470" height="16" rx="6" fill="#b45309"/>'+
+   box(-dl,ml,"#2563eb",ml+" kg")+box(dr,mr,"#dc2626",mr+" kg")+
+   '<line x1="'+(cx-dl*px)+'" y1="'+(cy+16)+'" x2="'+cx+'" y2="'+(cy+16)+'" stroke="#2563eb" stroke-width="2.5"/>'+
+   '<text x="'+(cx-dl*px/2)+'" y="'+(cy+38)+'" text-anchor="middle" fill="#2563eb" font-weight="700">'+dl.toFixed(2)+' m</text>'+
+   '<line x1="'+cx+'" y1="'+(cy+16)+'" x2="'+(cx+dr*px)+'" y2="'+(cy+16)+'" stroke="#dc2626" stroke-width="2.5"/>'+
+   '<text x="'+(cx+dr*px/2)+'" y="'+(cy+38)+'" text-anchor="middle" fill="#dc2626" font-weight="700">'+dr.toFixed(2)+' m</text></g>'+
+   '<path d="M'+cx+' '+cy+' L'+(cx-34)+' 238 L'+(cx+34)+' 238 Z" fill="#64748b"/>'+
+   '<line x1="180" y1="238" x2="380" y2="238" stroke="currentColor" stroke-width="3"/>'+
+   '<text x="'+cx+'" y="266" text-anchor="middle" font-size="14" fill="currentColor">pivot</text>';
+}
+bind(["beamML","beamDL","beamMR","beamDR"],drawBeam);
+
+/* ---------- 1.5 stability ---------- */
+function drawStab(){
+  const w=num("stabW"),h=num("stabH"),ang=Math.atan((w/2)/h)*180/Math.PI;
+  $("oStabW").textContent=w.toFixed(2)+" m";$("oStabH").textContent=h.toFixed(2)+" m";
+  $("stabOut").textContent=ang.toFixed(0)+"°";
+  $("stabNote").textContent=(ang>40?"Very stable: wide base and/or low centre of mass — like a racing car."
+    :ang>22?"Fairly stable. Widen the base or lower the centre of mass to improve it."
+    :"Unstable: narrow base with a high centre of mass — like a tall, loaded bookshelf. It topples easily.");
+  const bw=90+w*190,bh=70+h*170,x=210-bw/2,y=278-bh,comY=278-h*170;
+  $("stabSvg").innerHTML=
+   '<line x1="30" y1="278" x2="390" y2="278" stroke="currentColor" stroke-width="3"/>'+
+   '<g transform="rotate('+ang.toFixed(1)+' '+(x+bw)+' 278)" opacity="0.35"><rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="8" fill="#94a3b8"/></g>'+
+   '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="8" fill="#ea580c"/>'+
+   '<line x1="210" y1="'+comY+'" x2="'+(x+bw)+'" y2="278" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>'+
+   '<line x1="210" y1="'+comY+'" x2="210" y2="278" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>'+
+   '<circle cx="210" cy="'+comY+'" r="9" fill="#fff" stroke="#dc2626" stroke-width="3"/>'+
+   '<text x="224" y="'+(comY+5)+'" font-weight="800" fill="currentColor">centre of mass</text>'+
+   '<text x="210" y="306" text-anchor="middle" font-size="14" fill="currentColor">base '+w.toFixed(2)+' m · topples at '+ang.toFixed(0)+'°</text>';
+}
+bind(["stabW","stabH"],drawStab);
+
+/* ---------- 1.6 momentum calculator ---------- */
+function drawMom(){
+  const tm=num("momTM"),tv=num("momTV"),cm=num("momCM"),cv=num("momCV");
+  $("oMomTM").textContent=fmt(tm)+" kg";$("oMomTV").textContent=tv+" m/s";
+  $("oMomCM").textContent=fmt(cm)+" kg";$("oMomCV").textContent=cv+" m/s";
+  const pt=tm*tv,pc=cm*cv;
+  $("momOut").innerHTML="Truck: p = "+fmt(tm)+" × "+tv+" = <b>"+fmt(pt)+" kg m/s</b><br>Car: p = "+fmt(cm)+" × "+cv+" = <b>"+fmt(pc)+" kg m/s</b><br>"+
+    (Math.abs(pt-pc)<1?"<b>Equal momenta!</b> The slow heavy truck and the fast light car are equally hard to stop."
+     :(pt>pc?"The truck has more momentum — it is harder to stop.":"The car has more momentum — it is harder to stop."));
+  const maxP=Math.max(pt,pc,1);
+  $("momSvg").innerHTML=
+   truckSVG(40,36,250,"#0e9f6e")+
+   '<line x1="40" y1="168" x2="'+(40+460*pt/maxP)+'" y2="168" stroke="#0e9f6e" stroke-width="9"/>'+
+   '<text x="40" y="196" font-weight="700" fill="#0e9f6e">truck p = '+fmt(pt)+' kg m/s →</text>'+
+   carSVG(40,214,190,"#dc2626")+
+   '<line x1="40" y1="292" x2="'+(40+460*pc/maxP)+'" y2="292" stroke="#dc2626" stroke-width="9"/>'+
+   '<text x="250" y="252" font-weight="700" fill="#dc2626">car p = '+fmt(pc)+' kg m/s →</text>';
+  $("momSvg").setAttribute("viewBox","0 0 560 312");
+}
+bind(["momTM","momTV","momCM","momCV"],drawMom);
+
+/* ---------- 1.6 collision ---------- */
+let colAnim=null,colState=null;
+function colParams(){return{m1:num("colM1"),u1:num("colU1"),m2:num("colM2"),u2:num("colU2")};}
+function colResults(){
+  const{m1,u1,m2,u2}=colParams();
+  $("oColM1").textContent=fmt(m1)+" kg";$("oColU1").textContent=(u1>0?"+":"")+u1+" m/s";
+  $("oColM2").textContent=fmt(m2)+" kg";$("oColU2").textContent=(u2>0?"+":"")+u2+" m/s";
+  const p=m1*u1+m2*u2,v=p/(m1+m2);
+  const keB=0.5*m1*u1*u1+0.5*m2*u2*u2,keA=0.5*(m1+m2)*v*v;
+  $("colBefore").textContent="Before: p₁ = "+fmt(m1*u1)+" + p₂ = "+fmt(m2*u2)+" → total "+fmt(p)+" kg m/s. After: ("+fmt(m1)+" + "+fmt(m2)+") × v = "+fmt(p)+".";
+  $("colAfter").textContent=v.toFixed(1)+" m/s "+(v>0.05?"→":v<-0.05?"←":"(they stop dead)");
+  $("colKE").textContent="Kinetic energy: "+fmt(keB)+" J before → "+fmt(keA)+" J after. The missing "+fmt(keB-keA)+" J became heat, sound and crumpled metal — momentum is conserved, KE is not (inelastic).";
+  return v;
+}
+function drawCarCtx(c,x,y,w,color,dir,label){
+  c.save();c.translate(x,y);c.scale(dir,1);
+  const h=w*0.34;
+  c.fillStyle=color;c.beginPath();
+  c.moveTo(4,h*0.72);c.lineTo(4,h*0.48);c.quadraticCurveTo(4,h*0.36,w*0.10,h*0.34);
+  c.lineTo(w*0.24,h*0.32);c.lineTo(w*0.36,h*0.06);c.quadraticCurveTo(w*0.40,0,w*0.48,0);
+  c.lineTo(w*0.64,0);c.quadraticCurveTo(w*0.70,0,w*0.76,h*0.30);c.lineTo(w*0.95,h*0.40);
+  c.quadraticCurveTo(w,h*0.44,w,h*0.58);c.lineTo(w,h*0.72);c.closePath();c.fill();
+  c.fillStyle="#bae6fd";
+  c.beginPath();c.moveTo(w*0.40,h*0.28);c.lineTo(w*0.48,h*0.07);c.lineTo(w*0.55,h*0.07);c.lineTo(w*0.55,h*0.28);c.closePath();c.fill();
+  c.beginPath();c.moveTo(w*0.59,h*0.28);c.lineTo(w*0.59,h*0.07);c.lineTo(w*0.65,h*0.07);c.lineTo(w*0.72,h*0.28);c.closePath();c.fill();
+  c.fillStyle="#fde047";c.fillRect(w*0.945,h*0.44,w*0.05,h*0.14);   /* headlight at front */
+  c.fillStyle="#ef4444";c.fillRect(2,h*0.44,w*0.035,h*0.14);        /* tail light at back */
+  [[0.22],[0.78]].forEach(([fx])=>{c.fillStyle="#1f2937";c.beginPath();c.arc(w*fx,h*0.76,h*0.24,0,7);c.fill();
+    c.fillStyle="#d1d5db";c.beginPath();c.arc(w*fx,h*0.76,h*0.11,0,7);c.fill();});
+  c.restore();
+  c.fillStyle=ink();c.font="700 17px system-ui";c.textAlign="center";
+  c.fillText(label,x+w/2,y-14);
+}
+function colDraw(){
+  const cv=$("colCanvas"),c=cv.getContext("2d"),{m1,u1,m2,u2}=colParams();
+  const w1=86+m1/3000*56,w2=86+m2/3000*56,groundY=300;
+  if(!colState)colState={x1:56,x2:cv.width-56-w2,stuck:false,t:0};
+  c.clearRect(0,0,cv.width,cv.height);
+  c.fillStyle="rgba(100,116,139,.85)";c.fillRect(0,groundY,cv.width,64);
+  c.strokeStyle="#f8fafc";c.lineWidth=5;c.setLineDash([34,26]);
+  c.beginPath();c.moveTo(0,groundY+32);c.lineTo(cv.width,groundY+32);c.stroke();c.setLineDash([]);
+  const vFinal=(m1*u1+m2*u2)/(m1+m2);
+  const d1=colState.stuck?(vFinal<0?-1:1):(u1<0?-1:1);
+  const d2=colState.stuck?(vFinal<0?-1:1):(u2<0?-1:1);
+  const y1=groundY-w1*0.34*0.98,y2=groundY-w2*0.34*0.98;
+  drawCarCtx(c,d1>0?colState.x1:colState.x1+w1,y1,w1,"#dc2626",d1,
+    fmt(m1)+" kg · "+(colState.stuck?vFinal.toFixed(1):u1)+" m/s");
+  drawCarCtx(c,d2>0?colState.x2:colState.x2+w2,y2,w2,"#2563eb",d2,
+    fmt(m2)+" kg · "+(colState.stuck?vFinal.toFixed(1):u2)+" m/s");
+  c.font="800 20px system-ui";c.fillStyle=ink();c.textAlign="center";
+  c.fillText(colState.stuck?"Stuck together: v = "+vFinal.toFixed(1)+" m/s · total p = "+fmt(m1*u1+m2*u2)+" kg m/s (conserved ✓)"
+    :"Total momentum before = "+fmt(m1*u1+m2*u2)+" kg m/s",cv.width/2,44);
+  if(colState.stuck){c.font="700 34px system-ui";c.fillText("💥",colState.x1+w1,groundY-86);}
+}
+function colReset(){if(colAnim)cancelAnimationFrame(colAnim);colState=null;colResults();colDraw();}
+bind(["colM1","colU1","colM2","colU2"],colReset);
+$("colGo").addEventListener("click",()=>{
+  colReset();const{m1,u1,m2,u2}=colParams(),v=(m1*u1+m2*u2)/(m1+m2);
+  const w1=86+m1/3000*56,w2=86+m2/3000*56,cv=$("colCanvas");
+  let last=performance.now(),elapsed=0;
+  const step=now=>{
+    const dt=Math.min(0.04,(now-last)/1000);last=now;elapsed+=dt;
+    const s=colState,scale=9;
+    if(!s.stuck){
+      s.x1+=u1*scale*dt;s.x2+=u2*scale*dt;
+      if(s.x1+w1>=s.x2&&(u1-u2)>0){s.x2=s.x1+w1;s.stuck=true;}
+    }else{s.x1+=v*scale*dt;s.x2=s.x1+w1;}
+    colDraw();
+    const done=elapsed>7||s.x2+w2>cv.width-8||s.x1<8;
+    if(!done)colAnim=requestAnimationFrame(step);
+    else if(!s.stuck){const c=cv.getContext("2d");c.font="700 19px system-ui";c.fillStyle=ink();c.textAlign="center";
+      c.fillText("They never meet with these velocities — try a faster red car, or a blue car coming towards it.",cv.width/2,84);}
+  };
+  colAnim=requestAnimationFrame(step);
+});
+
+/* ---------- 1.6 impulse ---------- */
+function drawImp(){
+  const m=num("impM"),v=num("impV"),t=num("impT"),dp=m*v,F=dp/t;
+  $("oImpM").textContent=m+" kg";$("oImpV").textContent=v+" m/s";$("oImpT").textContent=t.toFixed(2)+" s";
+  $("impDp").textContent=fmt(dp)+" kg m/s";$("impF").textContent=fmt(Math.round(F))+" N";
+  $("impNote").textContent=t<=0.08?"Like hitting a rigid dashboard: a huge force over a tiny time."
+    :t<=0.25?"Like a seat belt stretching: the same Δp, a much smaller force."
+    :"Like an airbag + crumple zone: time stretched, force slashed. That is the whole idea of car safety.";
+  const fMax=dp/0.05,wNow=380*(F/fMax);
+  $("impSvg").innerHTML=
+   '<text x="30" y="52" font-size="15" fill="currentColor">Rigid stop (0.05 s)</text>'+
+   '<rect x="30" y="62" width="380" height="34" rx="8" fill="#e02424"/>'+
+   '<text x="42" y="85" fill="#fff" font-weight="800">'+fmt(Math.round(fMax))+' N</text>'+
+   '<text x="30" y="148" font-size="15" fill="currentColor">Your stopping time ('+t.toFixed(2)+' s)</text>'+
+   '<rect x="30" y="158" width="'+Math.max(10,wNow)+'" height="34" rx="8" fill="#0e9f6e"/>'+
+   '<text x="42" y="181" fill="#fff" font-weight="800">'+fmt(Math.round(F))+' N</text>'+
+   '<text x="30" y="244" font-size="15" fill="currentColor">Same Δp = '+fmt(dp)+' kg m/s in both cases.</text>'+
+   '<text x="30" y="272" font-size="15" font-weight="700" fill="currentColor">Longer time → smaller force.</text>';
+}
+bind(["impM","impV","impT"],drawImp);
+
+/* ---------- 1.7 energy ---------- */
+function drawEnergy(){
+  const m=num("enM"),h=num("enH"),v=num("enV"),ep=m*10*h,ek=0.5*m*v*v;
+  $("oEnM").textContent=m.toFixed(1)+" kg";$("oEnH").textContent=h.toFixed(1)+" m";$("oEnV").textContent=v+" m/s";
+  $("enEp").textContent=fmt(ep)+" J";$("enEk").textContent=fmt(ek)+" J";
+  $("enFall").textContent="Dropped from "+h.toFixed(1)+" m (no air resistance), all Ep becomes Ek: ½mv² = mgh gives v = √(2gh) = "+Math.sqrt(2*10*h).toFixed(1)+" m/s — mass cancels!";
+  const maxE=Math.max(ep,ek,1),wEp=330*ep/maxE,wEk=330*ek/maxE;
+  $("enSvg").innerHTML=
+   '<rect x="70" y="'+(250-h*9)+'" width="64" height="44" rx="7" fill="#d97706"/>'+
+   '<text x="102" y="'+(278-h*9)+'" text-anchor="middle" fill="#fff" font-weight="800">'+m.toFixed(1)+' kg</text>'+
+   '<line x1="40" y1="252" x2="180" y2="252" stroke="currentColor" stroke-width="3"/>'+
+   '<line x1="152" y1="'+(250-h*9)+'" x2="152" y2="252" stroke="currentColor" stroke-dasharray="5 4"/>'+
+   '<text x="160" y="'+(252-h*4.5)+'" font-size="14" fill="currentColor">h = '+h.toFixed(1)+' m</text>'+
+   '<text x="210" y="66" font-size="15" fill="currentColor">Ep = m g h</text>'+
+   '<rect x="210" y="76" width="'+Math.max(4,wEp)+'" height="32" rx="8" fill="#d97706"/>'+
+   '<text x="218" y="98" fill="#fff" font-weight="800">'+fmt(ep)+' J</text>'+
+   '<text x="210" y="146" font-size="15" fill="currentColor">Ek = ½ m v²</text>'+
+   '<rect x="210" y="156" width="'+Math.max(4,wEk)+'" height="32" rx="8" fill="#2563eb"/>'+
+   '<text x="218" y="178" fill="#fff" font-weight="800">'+fmt(ek)+' J</text>'+
+   '<text x="210" y="232" font-size="14" fill="currentColor">Double v → Ek × 4. Double h → Ep × 2.</text>';
+}
+bind(["enM","enH","enV"],drawEnergy);
+
+/* ---------- 1.7 Sankey ---------- */
+function drawSankey(){
+  const input=num("sanIn"),eff=num("sanEff"),useful=input*eff/100,wasted=input-useful;
+  $("oSanIn").textContent=fmt(input)+" J";$("oSanEff").textContent=eff+"%";
+  $("sanOut").innerHTML="Useful output = "+eff+"% of "+fmt(input)+" J = <b>"+fmt(Math.round(useful))+" J</b>. Wasted = <b>"+fmt(Math.round(wasted))+" J</b> (thermal energy + sound). Efficiency = useful / total = "+eff+"%.";
+  const H=150*(input/2000)+36,hU=H*eff/100,hW=H-hU,y0=70;
+  $("sanSvg").innerHTML=
+   '<polygon points="30,'+y0+' 250,'+y0+' 250,'+(y0+hU)+' 30,'+(y0+H)+'" fill="#f59e0b" opacity="0.85"/>'+
+   '<rect x="250" y="'+y0+'" width="190" height="'+hU+'" fill="#0e9f6e"/>'+
+   '<polygon points="250,'+(y0+hU)+' 440,'+(y0+hU+56)+' 440,'+(y0+hU+56+hW)+' 250,'+(y0+H)+'" fill="#e02424" opacity="0.8"/>'+
+   '<text x="36" y="'+(y0-14)+'" font-weight="800" fill="currentColor">electrical in: '+fmt(input)+' J</text>'+
+   '<text x="452" y="'+(y0+hU/2+6)+'" font-weight="800" fill="#0e9f6e">useful kinetic</text>'+
+   '<text x="452" y="'+(y0+hU/2+28)+'" font-weight="700" fill="currentColor">'+fmt(Math.round(useful))+' J</text>'+
+   '<text x="452" y="'+(y0+hU+56+hW/2)+'" font-weight="800" fill="#e02424">wasted thermal</text>'+
+   '<text x="452" y="'+(y0+hU+56+hW/2+22)+'" font-weight="700" fill="currentColor">'+fmt(Math.round(wasted))+' J</text>'+
+   '<text x="30" y="306" font-size="14" fill="currentColor">Arrow widths ∝ energy. Total out = total in: energy is conserved.</text>';
+}
+bind(["sanIn","sanEff"],drawSankey);
+
+/* ---------- 1.7 work & power ---------- */
+function drawWork(){
+  const F=num("workF"),d=num("workD"),t=num("workT"),W=F*d,P=W/t;
+  $("oWorkF").textContent=F+" N";$("oWorkD").textContent=d+" m";$("oWorkT").textContent=t+" s";
+  $("workOut").textContent=fmt(W)+" J";$("powerOut").textContent=fmt(Math.round(P))+" W";
+  $("workNote").textContent=F===0||d===0?"No force or no movement → no work done. Pushing a wall that does not move transfers no energy to the wall."
+    :"Same work in half the time would need double the power ("+fmt(Math.round(P*2))+" W). Power is about speed of energy transfer.";
+  const x=70+d*19,al=F*0.34;
+  $("workSvg").innerHTML=
+   '<line x1="24" y1="226" x2="536" y2="226" stroke="currentColor" stroke-width="3"/>'+
+   '<line x1="70" y1="244" x2="'+x+'" y2="244" stroke="#d97706" stroke-width="3"/>'+
+   '<text x="'+((70+x)/2)+'" y="268" text-anchor="middle" font-weight="700" fill="#d97706">distance '+d+' m</text>'+
+   '<rect x="'+x+'" y="132" width="94" height="94" rx="8" fill="#b45309"/>'+
+   '<path d="M'+x+' 132 L'+(x+94)+' 226 M'+(x+94)+' 132 L'+x+' 226" stroke="#92400e" stroke-width="5"/>'+
+   (F>0?'<line x1="'+(x-al-8)+'" y1="168" x2="'+(x-8)+'" y2="168" stroke="#dc2626" stroke-width="7" marker-end="url(#ah7)"/>'+
+   '<text x="'+(x-al/2-8)+'" y="148" text-anchor="middle" font-weight="800" fill="#dc2626">F = '+F+' N</text>':"")+
+   '<defs><marker id="ah7" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#dc2626"/></marker></defs>'+
+   '<text x="280" y="52" text-anchor="middle" font-size="16" fill="currentColor">Work = force × distance in the direction of the force</text>';
+}
+bind(["workF","workD","workT"],drawWork);
+
+/* ---------- 1.8 pressure F/A ---------- */
+function drawPres(){
+  const F=num("presF"),A=num("presA"),p=F/A;
+  $("oPresF").textContent=fmt(F)+" N";
+  $("oPresA").textContent=(A<0.01?A.toFixed(4):A.toFixed(3))+" m²";
+  $("presOut").textContent=p>=1000?fmt(Math.round(p))+" Pa ("+(p/1000).toFixed(p>=100000?0:1)+" kPa)":p.toFixed(0)+" Pa";
+  $("presNote").textContent=p>200000?"Enormous pressure — a tiny area concentrates the force. That is how a pin pierces and a knife cuts."
+    :p>30000?"High pressure: the surface would dent or sink."
+    :p>8000?"About the pressure under your feet standing still."
+    :"Low pressure: the force is spread out, so the surface barely notices — snowshoes and tractor tyres work this way.";
+  const bw=60+Math.sqrt(A)*330,sink=Math.min(46,Math.max(2,Math.log10(Math.max(p,10))*11-24));
+  $("presSvg").innerHTML=
+   '<rect x="30" y="238" width="400" height="52" fill="#a8a29e"/>'+
+   '<rect x="'+(230-bw/2)+'" y="'+(238+sink-92)+'" width="'+bw+'" height="92" rx="8" fill="#0284c7"/>'+
+   '<text x="230" y="'+(238+sink-40)+'" text-anchor="middle" fill="#fff" font-weight="800">'+fmt(F)+' N</text>'+
+   '<line x1="230" y1="34" x2="230" y2="'+(238+sink-100)+'" stroke="#dc2626" stroke-width="6" marker-end="url(#ah8)"/>'+
+   '<defs><marker id="ah8" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#dc2626"/></marker></defs>'+
+   '<line x1="'+(230-bw/2)+'" y1="306" x2="'+(230+bw/2)+'" y2="306" stroke="currentColor" stroke-width="2.5"/>'+
+   '<text x="230" y="300" text-anchor="middle" font-size="13" fill="currentColor"></text>'+
+   '<text x="230" y="318" text-anchor="middle" font-weight="700" fill="currentColor">contact area = '+(A<0.01?A.toFixed(4):A.toFixed(3))+' m²</text>';
+}
+seg("presSeg",b=>{$("presF").value=b.dataset.f;$("presA").value=b.dataset.a;drawPres();});
+bind(["presF","presA"],drawPres);
+
+/* ---------- 1.8 liquid pressure ---------- */
+let liqRho=1000;
+function drawLiq(){
+  const h=num("liqH"),dp=liqRho*10*h;
+  $("oLiqH").textContent=h.toFixed(1)+" m";
+  $("liqOut").textContent=dp>=1000?fmt(Math.round(dp/1000))+" kPa":fmt(dp)+" Pa";
+  $("liqTotal").textContent="Total pressure = atmospheric (100 kPa) + extra ("+(dp/1000).toFixed(0)+" kPa) = "+(100+dp/1000).toFixed(0)+" kPa. Pressure acts in all directions, and grows with depth — dams are thickest at the base.";
+  const top=56,bot=296,y=top+(bot-top)*(h/20);
+  const color=liqRho===800?"#f59e0b":liqRho===13600?"#94a3b8":"#38bdf8";
+  const name=liqRho===800?"oil":liqRho===13600?"mercury":"water";
+  const al=18+Math.min(74,dp/9000);
+  const arr=(x1,y1,x2,y2)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#dc2626" stroke-width="4" marker-end="url(#ah9)"/>';
+  $("liqSvg").innerHTML=
+   '<defs><marker id="ah9" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#dc2626"/></marker></defs>'+
+   '<rect x="90" y="36" width="250" height="272" rx="8" fill="none" stroke="#7dd3fc" stroke-width="4"/>'+
+   '<rect x="94" y="'+top+'" width="242" height="'+(bot-top+8)+'" fill="'+color+'" opacity="0.55"/>'+
+   '<line x1="94" y1="'+top+'" x2="336" y2="'+top+'" stroke="#0369a1" stroke-width="3"/>'+
+   '<text x="104" y="50" font-size="14" fill="currentColor">'+name+' · ρ = '+fmt(liqRho)+' kg/m³</text>'+
+   '<line x1="215" y1="'+top+'" x2="215" y2="'+y+'" stroke="currentColor" stroke-dasharray="5 4" stroke-width="2"/>'+
+   '<circle cx="215" cy="'+y+'" r="17" fill="#fff" stroke="#14213d" stroke-width="3"/>'+
+   '<line x1="215" y1="'+y+'" x2="'+(215+11)+'" y2="'+(y-9)+'" stroke="#dc2626" stroke-width="3"/>'+
+   arr(215-al-22,y,215-20,y)+arr(215+al+22,y,215+20,y)+arr(215,y-al-22,215,y-20)+arr(215,y+al+22,215,y+20)+
+   '<text x="356" y="'+(y+5)+'" font-weight="700" fill="currentColor">h = '+h.toFixed(1)+' m</text>'+
+   '<text x="215" y="332" text-anchor="middle" font-weight="800" fill="currentColor">Δp = ρ g h = '+fmt(liqRho)+' × 10 × '+h.toFixed(1)+' = '+fmt(Math.round(dp))+' Pa</text>';
+}
+seg("liqSeg",b=>{liqRho=parseFloat(b.dataset.rho);drawLiq();});
+bind(["liqH"],drawLiq);
+
+/* ---------- 1.8 hydraulics ---------- */
+function drawHyd(){
+  const F1=num("hydF1"),A1=num("hydA1"),A2=num("hydA2"),p=F1/A1,F2=p*A2;
+  $("oHydF1").textContent=fmt(F1)+" N";$("oHydA1").textContent=A1.toFixed(3)+" m²";$("oHydA2").textContent=A2.toFixed(2)+" m²";
+  $("hydP").textContent=fmt(Math.round(p))+" Pa";$("hydF2").textContent=fmt(Math.round(F2))+" N";
+  $("hydNote").textContent="Force multiplied by A₂ / A₁ = "+(A2/A1).toFixed(0)+"×. But the large piston moves "+(A2/A1).toFixed(0)+"× less distance — energy is conserved, force is not. This lifts a car of weight up to "+fmt(Math.round(F2))+" N.";
+  const w1=44+Math.sqrt(A1)*330,w2=90+Math.sqrt(A2)*230;
+  const x1=92,x2=412-w2/2,lift=Math.min(56,F2/420);
+  $("hydSvg").innerHTML=
+   '<path d="M'+(x1-w1/2)+' 120 L'+(x1-w1/2)+' 268 L'+(x2+w2/2)+' 268 L'+(x2+w2/2)+' '+(196-lift)+'" fill="none" stroke="#7dd3fc" stroke-width="5"/>'+
+   '<path d="M'+(x1+w1/2)+' 120 L'+(x1+w1/2)+' 232 L'+(x2-w2/2)+' 232 L'+(x2-w2/2)+' '+(196-lift)+'" fill="none" stroke="#7dd3fc" stroke-width="5"/>'+
+   '<rect x="'+(x1-w1/2)+'" y="196" width="'+w1+'" height="72" fill="#38bdf8" opacity="0.6"/>'+
+   '<rect x="'+(x1+w1/2)+'" y="232" width="'+Math.max(0,x2-w2/2-x1-w1/2)+'" height="36" fill="#38bdf8" opacity="0.6"/>'+
+   '<rect x="'+(x2-w2/2)+'" y="'+(196-lift)+'" width="'+w2+'" height="'+(72+lift)+'" fill="#38bdf8" opacity="0.6"/>'+
+   '<rect x="'+(x1-w1/2-4)+'" y="178" width="'+(w1+8)+'" height="18" rx="5" fill="#334155"/>'+
+   '<line x1="'+x1+'" y1="96" x2="'+x1+'" y2="170" stroke="#dc2626" stroke-width="7" marker-end="url(#ah10)"/>'+
+   '<defs><marker id="ah10" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#dc2626"/></marker></defs>'+
+   '<text x="'+x1+'" y="84" text-anchor="middle" font-weight="800" fill="#dc2626">F₁ = '+fmt(F1)+' N</text>'+
+   '<text x="'+x1+'" y="292" text-anchor="middle" font-size="14" fill="currentColor">A₁ = '+A1.toFixed(3)+' m²</text>'+
+   '<rect x="'+(x2-w2/2-6)+'" y="'+(178-lift)+'" width="'+(w2+12)+'" height="18" rx="5" fill="#334155"/>'+
+   carSVG(x2-86,118-lift,172,"#0284c7")+
+   '<text x="'+x2+'" y="'+(104-lift)+'" text-anchor="middle" font-weight="800" fill="#0e9f6e">F₂ = '+fmt(Math.round(F2))+' N ↑</text>'+
+   '<text x="'+x2+'" y="292" text-anchor="middle" font-size="14" fill="currentColor">A₂ = '+A2.toFixed(2)+' m²</text>'+
+   '<text x="280" y="326" text-anchor="middle" font-weight="700" fill="currentColor">same pressure everywhere: p = '+fmt(Math.round(p))+' Pa</text>';
+}
+bind(["hydF1","hydA1","hydA2"],drawHyd);
+</script>
+<script>
+"use strict";
+/* ---------- quizzes: 3 per chapter, instant feedback ---------- */
+const QUIZ={
+1:[
+ {q:"A pendulum makes 20 oscillations in 30 s. What is its period?",o:["0.67 s","1.5 s","15 s","600 s"],a:1,e:"T = total time / number = 30 / 20 = 1.5 s."},
+ {q:"Reading a measuring cylinder, you should read…",o:["the top edge of the meniscus","the bottom of the meniscus, eye level with it","from above, to see better","the highest point the liquid splashed to"],a:1,e:"Eye level with the surface and read the bottom of the curved meniscus — anything else gives parallax error."},
+ {q:"A force of 6 N east and 8 N north act together. The resultant is…",o:["14 N","2 N","10 N","48 N"],a:2,e:"Vectors at right angles: R = √(6² + 8²) = √100 = 10 N."}],
+2:[
+ {q:"A runner covers 100 m in 20 s. Her average speed is…",o:["0.2 m/s","5 m/s","80 m/s","2000 m/s"],a:1,e:"speed = distance / time = 100 / 20 = 5 m/s."},
+ {q:"A car accelerates from rest to 20 m/s in 5 s. Its acceleration is…",o:["100 m/s²","25 m/s²","4 m/s²","0.25 m/s²"],a:2,e:"a = (v − u) / t = (20 − 0) / 5 = 4 m/s²."},
+ {q:"At terminal velocity, the resultant force on a falling object is…",o:["equal to its weight","zero","increasing","equal to air resistance only"],a:1,e:"Drag balances weight, so resultant force = 0 and velocity stays constant."}],
+3:[
+ {q:"On Earth (g = 10 N/kg), the weight of a 50 kg student is…",o:["50 kg","5 N","500 N","5000 N"],a:2,e:"W = m × g = 50 × 10 = 500 N. Kilograms measure mass, newtons measure weight."},
+ {q:"An astronaut travels to the Moon (g = 1.6 N/kg). What changes?",o:["mass only","weight only","both mass and weight","neither"],a:1,e:"Mass is the amount of matter — unchanged. Weight = m × g falls because g is smaller."},
+ {q:"Gravitational field strength g is measured in…",o:["kg","N","N/kg","m/s"],a:2,e:"g is force per unit mass, so its unit is N/kg (numerically equal to m/s²)."}],
+4:[
+ {q:"A block has mass 200 g and volume 50 cm³. Its density is…",o:["0.25 g/cm³","4 g/cm³","150 g/cm³","10 000 g/cm³"],a:1,e:"ρ = m / V = 200 / 50 = 4 g/cm³."},
+ {q:"An object floats in water (1.0 g/cm³) if its average density is…",o:["greater than 1.0 g/cm³","less than 1.0 g/cm³","exactly 1.0 g/cm³ only","zero"],a:1,e:"Less dense than water → floats, with a fraction ρ/1.0 submerged."},
+ {q:"A stone raises the level in a cylinder from 40 cm³ to 65 cm³. The stone's volume is…",o:["105 cm³","65 cm³","40 cm³","25 cm³"],a:3,e:"Displacement: volume = 65 − 40 = 25 cm³."}],
+5:[
+ {q:"A spring stretches 0.10 m under a 5 N load. Its spring constant k is…",o:["0.5 N/m","2 N/m","50 N/m","500 N/m"],a:2,e:"k = F / x = 5 / 0.10 = 50 N/m."},
+ {q:"A 20 N force acts 0.50 m from a pivot. The moment is…",o:["40 N m","10 N m","20.5 N m","0.025 N m"],a:1,e:"moment = force × perpendicular distance = 20 × 0.50 = 10 N m."},
+ {q:"500 N pulls a crate right and 300 N pulls it left. The resultant force is…",o:["800 N right","200 N right","200 N left","0 N"],a:1,e:"Opposite forces subtract: 500 − 300 = 200 N to the right."}],
+6:[
+ {q:"A 2 kg ball moves at 6 m/s. Its momentum is…",o:["3 kg m/s","8 kg m/s","12 kg m/s","36 kg m/s"],a:2,e:"p = m × v = 2 × 6 = 12 kg m/s."},
+ {q:"A 1000 kg car at 10 m/s hits a stationary 1000 kg car and they stick. Their shared speed is…",o:["10 m/s","5 m/s","20 m/s","0 m/s"],a:1,e:"1000 × 10 = 2000 × v, so v = 5 m/s. Momentum is conserved."},
+ {q:"An airbag protects a driver because it…",o:["reduces the change in momentum","increases the stopping time, reducing the force","increases the force","removes the driver's momentum"],a:1,e:"Δp is fixed; F = Δp / t, so a longer stopping time means a smaller force."}],
+7:[
+ {q:"A 2 kg object moves at 10 m/s. Its kinetic energy is…",o:["20 J","100 J","200 J","400 J"],a:1,e:"Ek = ½ m v² = ½ × 2 × 10² = 100 J."},
+ {q:"A motor does 600 J of work in 3 s. Its power is…",o:["1800 W","603 W","200 W","0.005 W"],a:2,e:"P = W / t = 600 / 3 = 200 W."},
+ {q:"A machine takes in 1000 J and usefully transfers 300 J. Its efficiency is…",o:["3%","30%","70%","333%"],a:1,e:"efficiency = useful out / total in = 300 / 1000 = 30%. The other 700 J is wasted, mostly as thermal energy."}],
+8:[
+ {q:"A 100 N force acts on an area of 0.50 m². The pressure is…",o:["50 Pa","100.5 Pa","200 Pa","5000 Pa"],a:2,e:"p = F / A = 100 / 0.50 = 200 Pa."},
+ {q:"Extra pressure 3 m deep in water (ρ = 1000 kg/m³, g = 10 N/kg) is…",o:["300 Pa","3000 Pa","30 000 Pa","300 000 Pa"],a:2,e:"Δp = ρ g h = 1000 × 10 × 3 = 30 000 Pa = 30 kPa."},
+ {q:"A hydraulic press: F₁ = 100 N on A₁ = 0.010 m², and A₂ = 0.50 m². F₂ is…",o:["100 N","500 N","5000 N","50 000 N"],a:2,e:"F₂ = F₁ × A₂ / A₁ = 100 × 0.50 / 0.010 = 5000 N. Pressure is the same; force is multiplied."}]
+};
+const answered={};
+function updateScore(){
+  const vals=Object.values(answered),correct=vals.filter(Boolean).length,total=24;
+  $("sideScore").textContent=correct+" / "+total;
+  $("finalScoreNum").textContent=correct+" / "+total;
+  $("finalMsg").textContent=vals.length<total
+    ?("You have answered "+vals.length+" of "+total+" questions. Finish every chapter's check questions to complete Topic 1.")
+    :(correct===total?"Perfect score — Topic 1 mastered. Motion, forces and energy: done. 🏆"
+      :correct>=18?"Excellent — nearly perfect. Revisit the chapters where a question caught you out."
+      :correct>=12?"Good progress. Replay the experiments in the chapters you found hard, then try again."
+      :"A start! Go back through the experiments chapter by chapter — move the sliders and watch what changes.");
+}
+document.querySelectorAll(".quiz").forEach(box=>{
+  const ch=box.dataset.quiz,qs=QUIZ[ch];
+  box.innerHTML="<h3>Check yourself — 1."+ch+" questions</h3><p style='color:var(--muted);margin:0'>Tap an answer for instant feedback.</p>";
+  qs.forEach((item,qi)=>{
+    const div=document.createElement("div");div.className="q";
+    div.innerHTML="<p>"+(qi+1)+". "+item.q+"</p>";
+    const opts=document.createElement("div");opts.className="opts";
+    const explain=document.createElement("div");explain.className="explain";
+    item.o.forEach((text,oi)=>{
+      const b=document.createElement("button");b.type="button";b.textContent=text;
+      b.addEventListener("click",()=>{
+        if(div.dataset.done)return;div.dataset.done="1";
+        const right=oi===item.a;answered[ch+"-"+qi]=right;
+        [...opts.children].forEach((x,xi)=>{x.disabled=true;if(xi===item.a)x.classList.add("correct");});
+        if(!right)b.classList.add("wrongpick");
+        explain.innerHTML=(right?"<b>✓ Correct.</b> ":"<b>✗ Not quite.</b> ")+item.e;
+        explain.classList.add("show");updateScore();
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);div.appendChild(explain);box.appendChild(div);
+  });
+});
+updateScore();
+
+
+/* ---------- extra labs v2 ---------- */
+function drawPref(){const m=num("prefM");$("oPref").textContent=m.toFixed(2)+" m";
+ $("prefOut").innerHTML="<b>"+(m/1000).toFixed(5)+" km</b> = <b>"+m.toFixed(2)+" m</b> = <b>"+(m*100).toFixed(0)+" cm</b> = <b>"+(m*1000).toFixed(0)+" mm</b><br>kilo = ×1000 · centi = /100 · milli = /1000";
+ const units=[["km",m/1000],["m",m],["cm",m*100],["mm",m*1000]];
+ $("prefSvg").innerHTML=units.map((u,i)=>{const x=40+i*135;
+  return '<rect x="'+x+'" y="55" width="115" height="74" rx="14" fill="'+(i===1?"#f5b921":"#e8eefb")+'"/>'+
+  '<text x="'+(x+57)+'" y="88" text-anchor="middle" font-size="21" font-weight="800" fill="#14213d">'+u[0]+'</text>'+
+  '<text x="'+(x+57)+'" y="114" text-anchor="middle" font-size="15" fill="#14213d">'+(u[1]>=100?fmt(u[1]):u[1].toFixed(u[1]<1?5:2))+'</text>'+
+  (i<3?'<text x="'+(x+125)+'" y="98" text-anchor="middle" font-size="18" fill="currentColor">=</text>':"");}).join("")+
+  '<text x="280" y="168" text-anchor="middle" font-size="14" fill="currentColor">same length, four units — the number changes, the length does not</text>';}
+bind(["prefM"],drawPref);
+function drawKmh(){const v=num("kmh"),ms=v/3.6;$("oKmh").textContent=v+" km/h";
+ $("msOut").textContent=ms.toFixed(1)+" m/s";
+ $("kmhNote").textContent=v+" / 3.6 = "+ms.toFixed(1)+" m/s. Check back: "+ms.toFixed(1)+" × 3.6 ≈ "+v+" km/h.";
+ const ang=-120+240*Math.min(v,180)/180,rad=ang*Math.PI/180,cx=280,cy=150;
+ let ticks="";for(let i=0;i<=180;i+=30){const a=(-120+240*i/180)*Math.PI/180;
+  ticks+='<line x1="'+(cx+104*Math.sin(a))+'" y1="'+(cy-104*Math.cos(a))+'" x2="'+(cx+118*Math.sin(a))+'" y2="'+(cy-118*Math.cos(a))+'" stroke="currentColor" stroke-width="2"/>'+
+  '<text x="'+(cx+84*Math.sin(a))+'" y="'+(cy-84*Math.cos(a)+5)+'" text-anchor="middle" font-size="13" fill="currentColor">'+i+'</text>';}
+ $("speedSvg").innerHTML='<path d="M '+(cx+118*Math.sin(-2.094))+' '+(cy-118*Math.cos(-2.094))+' A 118 118 0 1 1 '+(cx+118*Math.sin(2.094))+' '+(cy-118*Math.cos(2.094))+'" fill="none" stroke="#94a3b8" stroke-width="5"/>'+ticks+
+  '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+96*Math.sin(rad))+'" y2="'+(cy-96*Math.cos(rad))+'" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>'+
+  '<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="#14213d"/>'+
+  '<text x="'+cx+'" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">'+v+' km/h = '+ms.toFixed(1)+' m/s</text>';}
+bind(["kmh"],drawKmh);
+function drawLayers(){const d=num("beadD");$("oBead").textContent=d.toFixed(2)+" g/cm³";
+ let y,msg;if(d<0.8){y=92;msg="Less dense than oil, so the bead floats on the oil surface.";}
+ else if(d<1.0){y=152;msg="Denser than oil but less dense than water, so it sinks through the oil and floats at the oil–water boundary.";}
+ else{y=252;msg="Denser than water, so it sinks through both liquids to the bottom.";}
+ $("beadOut").innerHTML="<b>"+msg+"</b>";
+ $("layerSvg").innerHTML='<rect x="90" y="40" width="160" height="230" rx="8" fill="none" stroke="#7dd3fc" stroke-width="4"/>'+
+  '<rect x="94" y="104" width="152" height="62" fill="#fbbf24" opacity="0.85"/>'+
+  '<rect x="94" y="166" width="152" height="100" fill="#38bdf8" opacity="0.8"/>'+
+  '<text x="262" y="140" font-size="14" fill="currentColor">oil 0.80</text>'+
+  '<text x="262" y="222" font-size="14" fill="currentColor">water 1.00</text>'+
+  '<circle cx="170" cy="'+y+'" r="17" fill="#7c3aed" stroke="#fff" stroke-width="3"/>'+
+  '<text x="170" y="292" text-anchor="middle" font-size="13.5" fill="currentColor">bead density '+d.toFixed(2)+' g/cm³</text>';}
+bind(["beadD"],drawLayers);
+function drawRecoil(){const sm=num("shellM"),sv=num("shellV"),cm=num("canM"),rv=sm*sv/cm;
+ $("oShellM").textContent=sm+" kg";$("oShellV").textContent=sv+" m/s";$("oCanM").textContent=fmt(cm)+" kg";
+ $("recoilOut").textContent=rv.toFixed(2)+" m/s backwards";
+ $("recoilNote").textContent="Shell momentum = "+sm+" × "+sv+" = "+fmt(sm*sv)+" kg m/s forwards, so cannon momentum = "+fmt(sm*sv)+" kg m/s backwards: v = "+fmt(sm*sv)+" / "+fmt(cm)+" = "+rv.toFixed(2)+" m/s.";
+ const back=Math.min(70,rv*14);
+ $("recoilSvg").innerHTML='<line x1="30" y1="178" x2="530" y2="178" stroke="currentColor" stroke-width="3"/>'+
+  '<g transform="translate('+(-back)+',0)"><rect x="150" y="118" width="130" height="34" rx="10" fill="#475569"/>'+
+  '<rect x="262" y="104" width="120" height="22" rx="9" fill="#334155"/>'+
+  '<circle cx="185" cy="162" r="17" fill="#14213d"/><circle cx="245" cy="162" r="17" fill="#14213d"/></g>'+
+  '<circle cx="470" cy="115" r="14" fill="#dc2626"/>'+
+  '<line x1="492" y1="115" x2="532" y2="115" stroke="#dc2626" stroke-width="5" marker-end="url(#ahR)"/>'+
+  '<defs><marker id="ahR" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#dc2626"/></marker></defs>'+
+  '<text x="470" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">shell '+sv+' m/s</text>'+
+  '<text x="'+(215-back)+'" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">cannon recoils '+rv.toFixed(2)+' m/s</text>';}
+bind(["shellM","shellV","canM"],drawRecoil);
+function drawAtm(){const a=num("atmA"),f=100000*a;
+ $("oAtmA").textContent=a.toFixed(3)+" m²";
+ $("atmOut").textContent=fmt(f)+" N";
+ $("atmNote").textContent="F = p × A = 100 000 × "+a.toFixed(3)+" = "+fmt(f)+" N — about the weight of a "+fmt(f/10)+" kg mass, balanced by air pushing back from the other side.";
+ let arrows="";for(let i=0;i<6;i++){const x=80+i*60;
+  arrows+='<line x1="'+x+'" y1="34" x2="'+x+'" y2="86" stroke="#0284c7" stroke-width="4"/><path d="M '+(x-8)+' 78 L '+x+' 94 L '+(x+8)+' 78 Z" fill="#0284c7"/>'+
+  '<line x1="'+x+'" y1="206" x2="'+x+'" y2="154" stroke="#94a3b8" stroke-width="4"/><path d="M '+(x-8)+' 162 L '+x+' 146 L '+(x+8)+' 162 Z" fill="#94a3b8"/>';}
+ $("atmSvg").innerHTML=arrows+'<rect x="60" y="98" width="340" height="44" rx="8" fill="#f5b921"/>'+
+  '<text x="230" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#14213d">surface '+a.toFixed(3)+' m²</text>'+
+  '<text x="230" y="22" text-anchor="middle" font-size="14" fill="currentColor">air above: 100 000 Pa</text>';}
+bind(["atmA"],drawAtm);
+
+/* ---------- sidebar toggle ---------- */
+(function(){
+  const btn=$("navToggle");
+  function sync(){const open=innerWidth<=900?document.body.classList.contains("nav-open"):!document.body.classList.contains("nav-hidden");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    btn.querySelector("span").textContent=open?"Hide index":"Chapters";}
+  btn.addEventListener("click",()=>{
+    if(innerWidth<=900)document.body.classList.toggle("nav-open");
+    else document.body.classList.toggle("nav-hidden");
+    sync();});
+  document.querySelectorAll("#sideNav a").forEach(a=>a.addEventListener("click",()=>{
+    if(innerWidth<=900)document.body.classList.remove("nav-open");sync();}));
+  addEventListener("resize",sync);sync();
+})();
+
+/* ---------- navigation, progress, full screen ---------- */
+const chapterNames={ch1:"1.1 Physical quantities & measurement",ch2:"1.2 Motion",ch3:"1.3 Mass and weight",
+ ch4:"1.4 Density",ch5:"1.5 Forces",ch6:"1.6 Momentum",ch7:"1.7 Energy, work & power",ch8:"1.8 Pressure"};
+const navLinks=document.querySelectorAll("#sideNav a");
+const seen=new Set();
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      seen.add(en.target.id);
+      navLinks.forEach(a=>{a.classList.toggle("active",a.dataset.ch===en.target.id);
+        if(seen.has(a.dataset.ch))a.classList.add("done");});
+      $("whereAmI").textContent=chapterNames[en.target.id]||"Topic 1 · Interactive Book";
+    }
+  });
+},{rootMargin:"-35% 0px -55% 0px"});
+Object.keys(chapterNames).forEach(id=>io.observe($(id)));
+addEventListener("scroll",()=>{
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $("progressBar").style.width=(max>0?100*h.scrollTop/max:0)+"%";
+},{passive:true});
+function toggleFS(){
+  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});}
+  else if(document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+}
+["fsBtn","fsBtnSide","fsBtnFinal"].forEach(id=>$(id).addEventListener("click",toggleFS));
+document.addEventListener("fullscreenchange",()=>{
+  const on=!!document.fullscreenElement;
+  $("fsBtn").textContent=on?"⛶ Exit full screen":"⛶ Full screen";
+  $("fsBtnSide").innerHTML=on?"⛶ &nbsp;Exit full screen":"⛶ &nbsp;Full screen";
+  $("fsBtnFinal").innerHTML=on?"⛶ &nbsp;Exit full screen":"⛶ &nbsp;Present in full screen";
+});
+</script>
+</body>
+</html>
