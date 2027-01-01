@@ -1,0 +1,550 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic 3 Waves — Interactive Book</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:linear-gradient(135deg,#071a33,#0b4d6e);color:#10233f}
+.sidebar{position:fixed;inset:0 auto 0 0;width:282px;background:#081f3d;color:#eaf2ff;padding:24px 18px;overflow:auto;transition:.35s;z-index:5}
+body.hidden .sidebar{margin-left:-300px;visibility:hidden;opacity:0;pointer-events:none}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:11px;border-radius:12px;margin:6px 0;background:#12325c}
+main{max-width:1180px;margin-left:calc(282px + max(0px,(100% - 282px - 1180px)/2));padding:24px;transition:.35s}
+body.hidden main{margin-left:calc(max(0px,(100% - 1180px)/2))}
+@media(max-width:800px){.sidebar{width:min(84vw,320px)}main{margin-left:0!important;padding:12px}.card,.lab,.cover{padding:16px}h1{font-size:2.2rem!important}}
+.card,.cover{background:#fff8eb;border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 14px 36px #0005}
+.lab{background:linear-gradient(180deg,#fff,#eef7ff);border:3px solid #f5a623;border-radius:20px;padding:20px;margin:18px 0}
+.basmala,.hamdala{text-align:center;margin:0 auto 16px;max-width:560px;padding:14px 22px;border-radius:999px;background:linear-gradient(135deg,#f5a623,#f06e28);color:#0a2540;font-size:1.7rem;font-weight:900;border:3px solid #fff3d6}
+h1{font-size:3.2rem;margin:.15em 0}h2{color:#0a4d7a;font-size:2rem}h3{color:#b34a00}
+button,.btn{background:#f06e28;color:#fff;border:0;padding:11px 17px;border-radius:999px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin:4px;font-size:1rem}
+button.on{background:#0a7a42}button.alt{background:#0a4d7a}
+input[type=range]{width:100%;height:34px}canvas{width:100%;height:auto;background:#eaf6ff;border-radius:16px;border:2px solid #bcd8ee;display:block}
+.result{font-size:1.12rem;font-weight:800;background:#e7f7ee;padding:12px;border-radius:14px;margin-top:10px;overflow-wrap:anywhere}
+.top{position:sticky;top:0;background:#071a33;color:#fff;padding:10px;z-index:4;border-radius:0 0 16px 16px}
+#bar{height:8px;background:#f5a623;width:0;border-radius:99px;margin-top:6px}
+.def{background:#fff;border-left:6px solid #f06e28;padding:12px 16px;border-radius:12px;margin:12px 0}
+.check{background:#fff3d6;border:2px dashed #f5a623;border-radius:16px;padding:16px;margin:14px 0}
+.check button{background:#0a4d7a}.feed{font-weight:900;margin-top:8px;min-height:1.4em}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #cbd8e6;padding:8px;text-align:left}
+label{font-weight:800;display:block;margin-top:10px}
+</style></head><body>
+<aside class="sidebar"><h2 style="color:#fff">Topic 3<br>Interactive Book</h2><p>Waves — every lab moves. Drag, watch, answer.</p>
+<a href="#c31">3.1 General wave properties</a><a href="#c32">3.2 Light</a><a href="#c33">3.3 Electromagnetic spectrum</a><a href="#c34">3.4 Sound</a>
+<p>Chapter quiz score <b id="score">0 / 12</b></p><p>Lab checks answered <b id="checkScore">0 / 12</b></p></aside>
+<main><div class="top"><button onclick="document.body.classList.toggle('hidden')">☰ Chapters</button>
+<button id="fsBtn" type="button">⛶ Full screen</button><div id="bar"></div></div>
+
+<section class="cover"><div class="basmala" dir="rtl" lang="ar">بسم الله الرحمن الرحيم</div>
+<p>Cambridge IGCSE Physics · 0625 · Topic 3</p><h1>Waves</h1>
+<p>A free interactive book for the whole of Topic 3. Every lab below is <b>animated</b>: increase the frequency and watch more waves pass, change an angle and watch the ray bend, send an echo to a cliff and watch it come back.</p>
+<p><b>4 chapters · 12 animated labs · a check question after every lab · 12 chapter quiz questions</b></p>
+<p><b>Done by Mahmoud Khaled</b></p>
+<a class="btn" href="https://www.youtube.com/playlist?list=PLBc-UW80xxho" target="_blank" rel="noopener">▶ Watch the شرح بالعربي playlist on YouTube</a>
+<a class="btn" href="https://mahmoudkahled1955.github.io/mahmoud-teacher-portfolio/" target="_blank" rel="noopener">Portfolio</a></section>
+
+<section class="card" id="c31"><h2>3.1 General Wave Properties</h2>
+<div class="def"><b>Wave:</b> a disturbance that transfers <b>energy</b> from one place to another <b>without transferring matter</b>. A buoy on the sea bobs up and down but does not travel with the wave.</div>
+<div class="def"><b>Wavelength λ:</b> distance between two neighbouring crests (m). <b>Frequency f:</b> number of waves passing a point each second (Hz). <b>Amplitude:</b> maximum displacement from the rest position. <b>Wavefront:</b> a line joining points at the same stage of vibration, e.g. all the crests.</div>
+<p><b>Wave equation: v = f × λ</b> &nbsp;|&nbsp; speed (m/s) = frequency (Hz) × wavelength (m). In the same medium the speed stays the same, so higher frequency means shorter wavelength — more, closer waves.</p>
+
+<div class="lab"><h3>Lab 1 — Frequency, wavelength and amplitude (watch it move)</h3>
+<canvas id="wave" width="900" height="300"></canvas>
+<label>Frequency f = <span id="fv"></span> Hz — drag and count the waves</label><input id="f" type="range" min="1" max="8" step="0.5" value="2">
+<label>Amplitude = <span id="av"></span> cm — drag and watch the height</label><input id="amp" type="range" min="1" max="10" value="5">
+<div class="result" id="waveR"></div><div class="check" data-check="0"></div></div>
+
+<div class="lab"><h3>Lab 2 — Transverse or longitudinal?</h3>
+<p><b>Transverse:</b> vibrations at right angles to the direction of travel (light, water waves, rope). <b>Longitudinal:</b> vibrations parallel to the direction of travel, making <b>compressions</b> (particles close) and <b>rarefactions</b> (particles spread out) — sound.</p>
+<canvas id="tl" width="900" height="300"></canvas>
+<button id="tlT" class="on">Transverse (rope)</button><button id="tlL">Longitudinal (sound)</button>
+<div class="result" id="tlR"></div><div class="check" data-check="1"></div></div>
+
+<div class="lab"><h3>Lab 3 — Ripple tank: reflection, refraction, diffraction</h3>
+<p><b>Reflection:</b> waves bounce off a barrier, angle of incidence = angle of reflection. <b>Refraction:</b> waves change speed in shallow water, so wavelength changes and direction bends. <b>Diffraction:</b> waves spread out through a gap or round an edge; spreading is greatest when the gap is about one wavelength.</p>
+<canvas id="ripple" width="900" height="340"></canvas>
+<button data-ripple="reflect" class="on">Reflection</button><button data-ripple="refract">Refraction (shallow)</button><button data-ripple="diffract">Diffraction (gap)</button>
+<div class="result" id="rippleR"></div><div class="check" data-check="2"></div></div>
+<div class="quiz" data-quiz="0"></div></section>
+
+<section class="card" id="c32"><h2>3.2 Light</h2>
+<div class="def"><b>Normal:</b> a line at 90° to a surface. Angles are always measured between the ray and the <b>normal</b>, never between the ray and the surface.</div>
+<div class="lab"><h3>Lab 4 — Plane mirror</h3>
+<p>Angle of incidence = angle of reflection. The image is the same size, the same distance behind the mirror, upright, laterally inverted and <b>virtual</b> (rays do not really meet there).</p>
+<canvas id="mirror" width="900" height="360"></canvas>
+<label>Angle of incidence = <span id="iv"></span>°</label><input id="inc" type="range" min="10" max="80" value="40">
+<div class="result" id="mirrorR"></div><div class="check" data-check="3"></div></div>
+
+<div class="lab"><h3>Lab 5 — Refraction and total internal reflection</h3>
+<p>Light speeds up leaving glass, so it bends <b>away</b> from the normal. At the <b>critical angle c = 42°</b> (glass to air) the refracted ray runs along the surface. Above 42° there is <b>no refracted ray at all</b> — total internal reflection, the idea behind optical fibres. Drag the angle slowly through 42° and watch.</p>
+<canvas id="tir" width="900" height="400"></canvas>
+<label>Angle inside glass = <span id="tv"></span>°</label><input id="tirA" type="range" min="10" max="70" value="30">
+<div class="result" id="tirR"></div><div class="check" data-check="4"></div></div>
+
+<div class="lab"><h3>Lab 6 — Lens construction: converging and diverging</h3>
+<p><b>Converging (convex) lens:</b> thick in the middle, thin at the edges — it brings parallel rays together at the <b>principal focus F</b>. <b>Diverging (concave) lens:</b> thin in the middle, thick at the edges — parallel rays spread out as if they came from F on the same side. Focal length f = 10 cm here. The three construction rays always meet at <b>one point: the top of the image arrow</b> (marked with a dot). Move the object and watch the image move.</p>
+<button id="lensConv" class="on" type="button">Converging lens (convex)</button><button id="lensDiv" type="button">Diverging lens (concave)</button>
+<canvas id="lens" width="900" height="440"></canvas>
+<label>Object distance = <span id="ov"></span> cm (F = 10 cm, 2F = 20 cm)</label><input id="obj" type="range" min="5" max="40" value="30">
+<div class="result" id="lensR"></div><div class="check" data-check="5"></div></div>
+
+<div class="lab"><h3>Lab 7 — Dispersion by a prism</h3>
+<p>White light is a mixture of colours. A prism refracts each colour by a different amount: <b>red bends least, violet bends most</b>, giving the spectrum red → violet. This is also how a rainbow forms in raindrops.</p>
+<canvas id="prism" width="900" height="340"></canvas>
+<label>Prism tilt = <span id="pv"></span>°</label><input id="tilt" type="range" min="-12" max="12" value="0">
+<div class="result">Order: red, orange, yellow, green, blue, indigo, violet — wavelength decreases, frequency increases.</div>
+<div class="check" data-check="6"></div></div>
+<div class="quiz" data-quiz="1"></div></section>
+
+<section class="card" id="c33"><h2>3.3 Electromagnetic Spectrum</h2>
+<div class="def">All electromagnetic waves travel at <b>c = 3.0 × 10⁸ metres per second</b> in a vacuum, are transverse, and need no medium. Order of increasing frequency: <b>radio → microwave → infrared → visible → ultraviolet → X-ray → gamma</b>. Wavelength decreases along this order. c = f × λ.</div>
+<div class="lab"><h3>Lab 8 — Spectrum explorer</h3>
+<canvas id="em" width="900" height="300"></canvas>
+<label>Choose a region</label><select id="region" style="font-size:1.1rem;padding:10px;width:100%"></select>
+<div class="result" id="regionR"></div>
+<label>Frequency f = <span id="efv"></span> × 10⁸ Hz</label><input id="ef" type="range" min="1" max="100" value="10">
+<div class="result" id="emR"></div><div class="check" data-check="7"></div></div>
+
+<div class="lab"><h3>Lab 9 — Analogue or digital?</h3>
+<p><b>Analogue:</b> a smooth, continuous signal that can take any value. <b>Digital:</b> only two values — <b>1 (on / high)</b> and <b>0 (off / low)</b> — sent as a stepped signal of bits. Digital signals can be regenerated cleanly, so they suffer less from noise. Watch the moving signal and the bits underneath.</p>
+<canvas id="ad" width="900" height="360"></canvas>
+<button id="adA" class="on" type="button">Analogue (continuous)</button><button id="adD" type="button">Digital (0 and 1)</button><button id="adNoise" class="alt" type="button">Add interference (noise)</button>
+<div class="result" id="adR"></div><div class="check" data-check="8"></div></div>
+<div class="quiz" data-quiz="2"></div></section>
+
+<section class="card" id="c34"><h2>3.4 Sound</h2>
+<div class="def">Sound is a <b>longitudinal</b> wave made by vibrations. It needs a medium — there is no sound in a vacuum. Speed in air ≈ <b>340 m/s</b>; faster in liquids, fastest in solids. Human hearing: <b>20 Hz to 20 kHz</b>. Above 20 kHz is <b>ultrasound</b>.</div>
+<div class="lab"><h3>Lab 10 — Oscilloscope: pitch and loudness</h3>
+<p><b>Amplitude → loudness</b> (taller trace = louder). <b>Frequency → pitch</b> (more cycles on screen = higher pitch). The grey trace is the reference; change the orange trace.</p>
+<canvas id="scope" width="900" height="340"></canvas>
+<label>Amplitude = <span id="sav"></span></label><input id="samp" type="range" min="1" max="10" value="5">
+<label>Frequency = <span id="sfv"></span> Hz</label><input id="sfreq" type="range" min="100" max="1000" step="100" value="400">
+<div class="result" id="scopeR"></div><div class="check" data-check="9"></div></div>
+
+<div class="lab"><h3>Lab 11 — Echo and sonar: watch the pulse travel</h3>
+<p>An <b>echo</b> is reflected sound. The pulse travels there <b>and back</b>, so distance = (speed × time) / 2 — always halve the journey. Sonar uses ultrasound pulses the same way to find the depth of the sea.</p>
+<canvas id="echo" width="900" height="360"></canvas>
+<button id="echoMode" class="on">Echo to a cliff</button><button id="sonarMode">Sonar to sea bed</button>
+<label>Distance = <span id="edv"></span> m</label><input id="edist" type="range" min="85" max="680" step="85" value="340">
+<div class="result" id="echoR"></div><div class="check" data-check="10"></div></div>
+
+<div class="lab"><h3>Lab 12 — Sound wavelength and hearing</h3>
+<canvas id="sound" width="900" height="300"></canvas>
+<label>Frequency = <span id="wfv"></span> Hz</label><input id="wfreq" type="range" min="100" max="3400" step="100" value="340">
+<div class="result" id="soundR"></div><div class="check" data-check="11"></div></div>
+<div class="quiz" data-quiz="3"></div></section>
+
+<section class="card"><h2>Well done</h2><p>You have finished Topic 3: Waves. Keep this book open beside the playlist videos and try each lab again after its chapter.</p>
+<a class="btn" href="https://www.youtube.com/playlist?list=PLBc-UW80xxho" target="_blank" rel="noopener">▶ Watch the شرح بالعربي playlist on YouTube</a>
+<a class="btn" href="https://mahmoudkahled1955.github.io/mahmoud-teacher-portfolio/" target="_blank" rel="noopener">Portfolio</a>
+<p><b>Done by Mahmoud Khaled</b></p>
+<div class="hamdala" dir="rtl" lang="ar">الحمد لله رب العالمين</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), TAU=Math.PI*2;
+let t0=performance.now();
+function ctx(id){const c=$(id);return[c,c.getContext('2d')]}
+function arrow(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||3;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();const a=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-13*Math.cos(a-.45),y2-13*Math.sin(a-.45));g.lineTo(x2-13*Math.cos(a+.45),y2-13*Math.sin(a+.45));g.closePath();g.fill()}
+function txt(g,s,x,y,size,col,align){g.fillStyle=col||'#10233f';g.font='bold '+(size||19)+'px system-ui';g.textAlign=align||'center';g.fillText(s,x,y)}
+function dashes(g,off){g.setLineDash([12,9]);g.lineDashOffset=-off}
+
+/* Lab 1 wave: fixed speed, f up -> more waves, shorter lambda */
+function drawWave(t){const[c,g]=ctx('wave'),f=+$('f').value,amp=+$('amp').value,v=12,lam=v/f;
+ $('fv').textContent=f;$('av').textContent=amp;
+ g.clearRect(0,0,900,300);g.strokeStyle='#9db8cc';g.lineWidth=2;g.beginPath();g.moveTo(30,150);g.lineTo(870,150);g.stroke();
+ txt(g,'rest position',850,140,15,'#5a7186','right');
+ const pxPerM=70, A=amp*11, phase=t*f;
+ g.strokeStyle='#0a6ebd';g.lineWidth=5;g.beginPath();
+ for(let x=30;x<=870;x+=3){const y=150-A*Math.sin(TAU*((x-30)/pxPerM/lam)-TAU*phase);x===30?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+ // buoy bobbing at marker
+ const mx=450,my=150-A*Math.sin(TAU*((mx-30)/pxPerM/lam)-TAU*phase);
+ g.strokeStyle='#e03131';g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.moveTo(mx,40);g.lineTo(mx,260);g.stroke();g.setLineDash([]);
+ g.fillStyle='#e03131';g.beginPath();g.arc(mx,my,13,0,TAU);g.fill();txt(g,'buoy bobs up/down only',mx,34,17,'#c92a2a');
+ // wavelength bracket between first two crests
+ let cx=30+pxPerM*lam*((phase%1)+0.25); if(cx>760)cx-=pxPerM*lam;
+ g.strokeStyle='#0a7a42';g.lineWidth=3;g.beginPath();g.moveTo(cx,262);g.lineTo(cx+pxPerM*lam,262);g.stroke();
+ txt(g,'λ = '+lam.toFixed(1)+' m',cx+pxPerM*lam/2,290,19,'#0a7a42');
+ arrow(g,60,60,150,60,'#b34a00',4);txt(g,'energy travels →',60,46,17,'#b34a00','left');
+ $('waveR').innerHTML='v = f × λ = '+f+' × '+lam.toFixed(1)+' = <b>12 m/s</b> (same medium, same speed). '+f+' crests pass the buoy every second. Amplitude = '+amp+' cm (height of crests). Higher f → more waves, closer together.';
+}
+/* Lab 2 */
+let tlMode='T';
+function drawTL(t){const[c,g]=ctx('tl');g.clearRect(0,0,900,300);
+ if(tlMode==='T'){g.strokeStyle='#0a6ebd';g.lineWidth=5;g.beginPath();
+  for(let x=60;x<=840;x+=4){const y=150-70*Math.sin(TAU*(x-60)/260-TAU*t*1.2);x===60?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+  for(let i=0;i<14;i++){const x=80+i*56,y=150-70*Math.sin(TAU*(x-60)/260-TAU*t*1.2);g.fillStyle='#e03131';g.beginPath();g.arc(x,y,8,0,TAU);g.fill();
+   arrow(g,x,y-16,x,y-42,'#e03131',3)}
+  arrow(g,650,52,790,52,'#b34a00',4);txt(g,'wave travels →',720,38,18,'#b34a00');
+  txt(g,'particles vibrate UP and DOWN (90° to travel)',450,282,20,'#0a4d7a');
+  $('tlR').innerHTML='<b>Transverse:</b> vibration perpendicular to travel. Examples: light, water waves, rope, all EM waves.';
+ }else{g.fillStyle='#dff1ff';g.fillRect(50,70,800,160);
+  for(let i=0;i<46;i++)for(let j=0;j<5;j++){const x0=70+i*17.4,dx=13*Math.sin(TAU*(x0-50)/240-TAU*t*1.2);
+   g.fillStyle='#0a6ebd';g.beginPath();g.arc(x0+dx,95+j*30,6,0,TAU);g.fill()}
+  for(let k=0;k<4;k++){let cx=50+((k*240+t*288)%960);if(cx<860){txt(g,'compression',cx,58,17,'#c92a2a');txt(g,'rarefaction',cx+120>860?cx-120:cx+120,258,17,'#0a7a42')}}
+  arrow(g,650,282,790,282,'#b34a00',4);txt(g,'wave travels →',720,268,18,'#b34a00');
+  txt(g,'particles vibrate LEFT–RIGHT (parallel to travel)',450,30,20,'#0a4d7a');
+  $('tlR').innerHTML='<b>Longitudinal:</b> vibration parallel to travel — compressions and rarefactions. Example: sound.';
+ }}
+/* Lab 3 ripple */
+let rippleMode='reflect';
+function drawRipple(t){const[c,g]=ctx('ripple');g.clearRect(0,0,900,340);
+ g.fillStyle='#cfeaff';g.fillRect(30,30,840,280);
+ const sp=64,off=(t*90)%sp;
+ g.strokeStyle='#0a6ebd';g.lineWidth=4;
+ if(rippleMode==='reflect'){
+  g.fillStyle='#5a7186';g.fillRect(700,30,26,280);txt(g,'barrier',713,330,17,'#33475c');
+  for(let x=30+off;x<700;x+=sp){g.beginPath();g.moveTo(x,40);g.lineTo(x,300);g.stroke()}
+  g.strokeStyle='#e03131';for(let x=700-off;x>380;x-=sp){g.globalAlpha=.75;g.beginPath();g.moveTo(x,40);g.lineTo(x,300);g.stroke()}g.globalAlpha=1;
+  arrow(g,120,70,250,70,'#0a6ebd',4);txt(g,'incoming wavefronts',185,56,17,'#0a4d7a');
+  arrow(g,620,270,490,270,'#c92a2a',4);txt(g,'reflected wavefronts',555,296,17,'#c92a2a');
+  $('rippleR').innerHTML='<b>Reflection:</b> wavefronts bounce off the barrier. Speed, frequency and wavelength stay the same.';
+ }else if(rippleMode==='refract'){
+  g.fillStyle='#ffe3a3';g.fillRect(520,30,350,280);txt(g,'SHALLOW water (slower)',695,58,18,'#8a5a00');txt(g,'DEEP water (faster)',270,58,18,'#0a4d7a');
+  g.strokeStyle='#5a7186';g.lineWidth=3;g.beginPath();g.moveTo(520,30);g.lineTo(520,310);g.stroke();
+  g.strokeStyle='#0a6ebd';g.lineWidth=4;
+  for(let x=30+off;x<520;x+=sp){g.beginPath();g.moveTo(x,80);g.lineTo(x,300);g.stroke()}
+  const off2=(t*45)%32;
+  for(let x=520+off2;x<870;x+=32){g.beginPath();g.moveTo(x,80);g.lineTo(x,300);g.stroke()}
+  txt(g,'λ large',270,330,18,'#0a4d7a');txt(g,'λ small — same frequency',695,330,18,'#8a5a00');
+  $('rippleR').innerHTML='<b>Refraction:</b> in shallow water waves slow down, wavelength gets shorter, frequency stays the same. At an angle the direction bends too.';
+ }else{
+  g.fillStyle='#5a7186';g.fillRect(430,30,26,105);g.fillRect(430,205,26,105);
+  txt(g,'gap',443,178,17,'#33475c');
+  for(let x=30+off;x<430;x+=sp){g.beginPath();g.moveTo(x,40);g.lineTo(x,300);g.stroke()}
+  const r0=(t*90)%sp;
+  for(let r=r0+20;r<430;r+=sp){g.beginPath();g.arc(456,170,r,-1.15,1.15);g.stroke()}
+  arrow(g,120,70,250,70,'#0a6ebd',4);txt(g,'straight wavefronts',185,56,17,'#0a4d7a');
+  txt(g,'circular wavefronts spread out',690,330,18,'#0a4d7a');
+  $('rippleR').innerHTML='<b>Diffraction:</b> waves spread out through the gap. Spreading is greatest when gap width ≈ wavelength.';
+ }}
+/* Lab 4 mirror */
+function drawMirror(t){const[c,g]=ctx('mirror'),i=+$('inc').value;$('iv').textContent=i;
+ g.clearRect(0,0,900,360);const mx=560,my=190;
+ g.fillStyle='#bcd8ee';g.fillRect(mx,40,14,280);
+ g.strokeStyle='#5a7186';g.lineWidth=2;for(let y=50;y<320;y+=24){g.beginPath();g.moveTo(mx+14,y);g.lineTo(mx+34,y-14);g.stroke()}
+ txt(g,'plane mirror',mx+7,345,18,'#33475c');
+ g.setLineDash([7,7]);g.strokeStyle='#33475c';g.beginPath();g.moveTo(mx-260,my);g.lineTo(mx+260,my);g.stroke();g.setLineDash([]);
+ txt(g,'normal',mx-250,my-12,17,'#33475c','left');
+ const a=i*Math.PI/180,L=300,sx=mx-L*Math.cos(a),sy=my-L*Math.sin(a),rx=mx-L*Math.cos(a),ry=my+L*Math.sin(a);
+ dashes(g,t*90);arrow(g,sx,sy,mx,my,'#e03131',4);arrow(g,mx,my,rx,ry,'#0a6ebd',4);g.setLineDash([]);
+ txt(g,'incident ray',sx+10,sy-14,18,'#c92a2a','left');txt(g,'reflected ray',rx+10,ry+30,18,'#0a4d7a','left');
+ g.strokeStyle='#c92a2a';g.lineWidth=3;g.beginPath();g.arc(mx,my,80,Math.PI,Math.PI+a);g.stroke();txt(g,'i = '+i+'°',mx-115,my-34,19,'#c92a2a');
+ g.strokeStyle='#0a6ebd';g.beginPath();g.arc(mx,my,80,Math.PI-a,Math.PI);g.stroke();txt(g,'r = '+i+'°',mx-115,my+52,19,'#0a4d7a');
+ // object + image arrows equal distance
+ arrow(g,300,my+70,300,my-70,'#0a7a42',5);txt(g,'object',300,my+96,18,'#0a7a42');
+ g.globalAlpha=.55;arrow(g,820,my+70,820,my-70,'#0a7a42',5);g.globalAlpha=1;txt(g,'virtual image',820,my+96,18,'#0a7a42');
+ txt(g,'same distance behind mirror',700,52,17,'#5a7186');
+ $('mirrorR').innerHTML='Angle of incidence = angle of reflection = <b>'+i+'°</b>, both measured from the normal.';
+}
+/* Lab 5 TIR */
+function drawTIR(t){const[c,g]=ctx('tir'),i=+$('tirA').value;$('tv').textContent=i;
+ g.clearRect(0,0,900,400);const cx=450,cy=210,R=180;
+ g.fillStyle='#dff1ff';g.fillRect(40,20,820,190);txt(g,'AIR (less dense)',450,48,19,'#0a4d7a');
+ g.fillStyle='#ffe3a3';g.beginPath();g.arc(cx,cy,R,0,Math.PI);g.closePath();g.fill();
+ g.strokeStyle='#b34a00';g.lineWidth=3;g.stroke();txt(g,'GLASS (denser)',450,cy+120,19,'#8a5a00');
+ g.setLineDash([7,7]);g.strokeStyle='#33475c';g.beginPath();g.moveTo(cx,40);g.lineTo(cx,cy+150);g.stroke();g.setLineDash([]);
+ txt(g,'normal',cx+12,60,17,'#33475c','left');
+ const a=i*Math.PI/180,sx=cx-R*Math.sin(a),sy=cy+R*Math.cos(a);
+ dashes(g,t*90);arrow(g,sx,sy,cx,cy,'#e03131',4);
+ const rx=cx+R*Math.sin(a),ry=cy+R*Math.cos(a);arrow(g,cx,cy,rx,ry,'#0a6ebd',4);g.setLineDash([]);
+ txt(g,'incident '+i+'°',sx-6,sy+26,18,'#c92a2a');txt(g,'reflected '+i+'°',rx+6,ry+26,18,'#0a4d7a');
+ g.strokeStyle='#c92a2a';g.lineWidth=3;g.beginPath();g.arc(cx,cy,62,Math.PI/2,Math.PI/2+a);g.stroke();
+ let msg;
+ if(i<42){const r=Math.asin(Math.min(1,1.5*Math.sin(a))),ex=cx+210*Math.sin(r),ey=cy-210*Math.cos(r);
+  dashes(g,t*90);arrow(g,cx,cy,ex,ey,'#0a7a42',4);g.setLineDash([]);
+  txt(g,'refracted '+Math.round(r*180/Math.PI)+'° — bends AWAY from normal',ex,ey-14,18,'#0a7a42');
+  msg='<b>'+i+'° &lt; 42°:</b> most light refracts out into air, bending away from the normal. Some reflects inside.';
+ }else if(i===42){dashes(g,t*90);arrow(g,cx,cy,cx+300,cy,'#0a7a42',4);g.setLineDash([]);
+  txt(g,'refracted ray along the surface (90°)',cx+190,cy-16,18,'#0a7a42');
+  msg='<b>i = c = 42°:</b> the critical angle. Refracted ray runs along the surface.';
+ }else{txt(g,'✗ NO refracted ray',cx+190,cy-60,22,'#c92a2a');
+  msg='<b>'+i+'° &gt; 42°:</b> TOTAL INTERNAL REFLECTION — all the light reflects inside the glass. This is how optical fibres work.';
+ }
+ $('tirR').innerHTML=msg;
+}
+/* Lab 6 lens: real lens shapes; rays meet EXACTLY at top of image arrow.
+   Sign: real image (v>0) is INVERTED, top BELOW axis; virtual (v<0) upright, top above. */
+let lensMode='conv';
+function lensShape(g,lx,ay,mode){
+  const h=150;g.beginPath();
+  if(mode==='conv'){ // biconvex, thick middle
+    g.moveTo(lx,ay-h);g.quadraticCurveTo(lx+44,ay,lx,ay+h);g.quadraticCurveTo(lx-44,ay,lx,ay-h);
+  }else{ // biconcave, thin middle, thick edges
+    g.moveTo(lx-22,ay-h);g.lineTo(lx+22,ay-h);g.quadraticCurveTo(lx+5,ay,lx+22,ay+h);
+    g.lineTo(lx-22,ay+h);g.quadraticCurveTo(lx-5,ay,lx-22,ay-h);
+  }
+  g.closePath();g.fillStyle='rgba(120,200,255,.45)';g.fill();
+  g.strokeStyle='#0a6ebd';g.lineWidth=4;g.stroke();
+  g.strokeStyle='rgba(10,110,189,.5)';g.lineWidth=2;g.setLineDash([4,6]);
+  g.beginPath();g.moveTo(lx,ay-h);g.lineTo(lx,ay+h);g.stroke();g.setLineDash([]);
+}
+function drawLens(t){const[c,g]=ctx('lens'),u=+$('obj').value;$('ov').textContent=u;
+ const conv=lensMode==='conv',f=conv?10:-10,lx=500,ay=215;
+ g.clearRect(0,0,900,440);
+ let v,desc;
+ if(conv&&u===10){v=Infinity;desc='Object at F: refracted rays are parallel — image at infinity, no image on a screen.'}
+ else{v=1/(1/f-1/u);
+  if(conv)desc=u>20?'Beyond 2F: image between F and 2F — <b>real, inverted, diminished</b> (camera).':
+       u===20?'At 2F: image at 2F — <b>real, inverted, same size</b>.':
+       u>10?'Between F and 2F: image beyond 2F — <b>real, inverted, magnified</b> (projector).':
+       'Inside F: <b>virtual, upright, magnified</b> — a magnifying glass. Image on the same side as the object.';
+  else desc='Diverging lens: image always <b>virtual, upright, diminished</b>, on the same side as the object, between the lens and F (glasses for short sight).';}
+ const real=isFinite(v)&&v>0;
+ // adaptive scale so object, F, 2F and image always fit the canvas
+ let sc=11,oh=95;
+ if(isFinite(v)){sc=Math.min(11,335/u,335/Math.abs(v));oh=Math.min(95,150*u/Math.abs(v));oh=Math.max(oh,12)}
+ const ox=lx-u*sc,oy=ay-oh;
+ const ix=isFinite(v)?lx+v*sc:null;
+ const topY=isFinite(v)?ay+oh*v/u:null; // v>0 -> below axis (inverted); v<0 -> above (upright)
+ g.strokeStyle='#33475c';g.lineWidth=2;g.beginPath();g.moveTo(30,ay);g.lineTo(870,ay);g.stroke();
+ txt(g,'principal axis',865,ay-12,15,'#5a7186','right');
+ [[-20,'2F'],[-10,'F'],[10,'F'],[20,'2F']].forEach(([d,lab])=>{const x=lx+d*sc;
+   g.fillStyle='#c92a2a';g.beginPath();g.arc(x,ay,6,0,TAU);g.fill();txt(g,lab,x,ay+34,19,'#c92a2a')});
+ // helper: draw ray from (x1,y1) in direction of (x2,y2), clipped to canvas, arrow at end
+ function ray(x1,y1,x2,y2,col){
+   let ex=x2,ey=y2;const dx=x2-x1,dy=y2-y1;
+   let k=1;if(dx>0)k=Math.min(k,(875-x1)/dx);if(dx<0)k=Math.min(k,(25-x1)/dx);
+   if(dy>0)k=Math.min(k,(432-y1)/dy);if(dy<0)k=Math.min(k,(8-y1)/dy);
+   if(k<1){ex=x1+dx*k;ey=y1+dy*k}
+   arrow(g,x1,y1,ex,ey,col,3);
+ }
+ dashes(g,t*90);
+ // Every outgoing ray is drawn as ONE straight line from its lens point
+ // THROUGH the image-top dot (ix,topY), extended a little beyond it so the
+ // meeting point is visible. Virtual images: solid diverging rays to the
+ // right, dashed back-extensions meeting at the dot on the object side.
+ function throughDot(x1,y1,col){ // solid ray lens point -> dot -> beyond
+   const dx=ix-x1,dy=topY-y1,L=Math.hypot(dx,dy)||1;
+   arrow(g,x1,y1,ix+dx/L*42,topY+dy/L*42,col,3);}
+ function diverge(x1,y1,col){ // solid ray leaving lens away from dot, dashed back to dot
+   const dx=x1-ix,dy=y1-topY,L=Math.hypot(dx,dy)||1;
+   let ex=x1+dx/L*330,ey=y1+dy/L*330;
+   ex=Math.min(ex,872);ey=Math.max(10,Math.min(430,ey));
+   arrow(g,x1,y1,ex,ey,col,3);
+   g.setLineDash([6,6]);g.strokeStyle=col;g.lineWidth=3;
+   g.beginPath();g.moveTo(x1,y1);g.lineTo(ix,topY);g.stroke();dashes(g,t*90);}
+ if(conv){
+   arrow(g,ox,oy,lx,oy,'#e03131',3);                       // parallel in
+   if(real){
+     throughDot(lx,oy,'#e03131');                          // out through far F to dot
+     arrow(g,ox,oy,ix,topY,'#7b2d8b',3);                   // centre: one straight line object->dot
+     arrow(g,ox,oy,lx,topY,'#b34a00',3);                   // through near F to lens
+     throughDot(lx,topY,'#b34a00');                        // emerges parallel, through dot
+   }else if(isFinite(v)){                                  // magnifier, inside F
+     diverge(lx,oy,'#e03131');                             // parallel in, out as if from dot
+     arrow(g,ox,oy,lx,ay,'#7b2d8b',3);                     // centre straight on
+     diverge(lx,ay,'#7b2d8b');
+     arrow(g,ox,oy,lx,topY,'#b34a00',3);                   // to lens at image-top height
+     diverge(lx,topY,'#b34a00');                           // emerges parallel, dashed back to dot
+   }else{                                                  // at F: parallel out, no image
+     ray(lx,oy,lx+10*sc,ay,'#e03131');ray(ox,oy,lx,ay,'#7b2d8b');}
+   g.setLineDash([]);
+ }else{
+   arrow(g,ox,oy,lx,oy,'#e03131',3);                       // parallel in
+   diverge(lx,oy,'#e03131');                               // out as if from near F / dot
+   arrow(g,ox,oy,lx,ay,'#7b2d8b',3);                       // centre straight
+   diverge(lx,ay,'#7b2d8b');
+   arrow(g,ox,oy,lx,topY,'#b34a00',3);                     // towards far F
+   diverge(lx,topY,'#b34a00');                             // emerges parallel, dashed back to dot
+   g.setLineDash([]);
+ }
+ lensShape(g,lx,ay,lensMode);
+ txt(g,conv?'CONVERGING lens (convex)':'DIVERGING lens (concave)',lx,425,19,'#0a4d7a');
+ txt(g,conv?'thick in the middle':'thin in the middle',lx,52,16,'#0a4d7a');
+ arrow(g,ox,ay,ox,oy,'#0a7a42',5);txt(g,'object',ox,oy-16,18,'#0a7a42');
+ if(isFinite(v)){
+   g.globalAlpha=real?1:.85;arrow(g,ix,ay,ix,topY,'#0a7a42',5);g.globalAlpha=1;
+   g.fillStyle='#10233f';g.beginPath();g.arc(ix,topY,7,0,TAU);g.fill();
+   g.strokeStyle='#fff';g.lineWidth=2;g.stroke();
+   txt(g,real?'image (inverted)':'virtual image',Math.max(85,Math.min(815,ix)),real?topY+30:topY-18,18,'#0a7a42');
+   txt(g,'● all rays meet at the top of the image',450,24,17,'#10233f');
+ }
+ $('lensR').innerHTML=desc+(isFinite(v)?' Image distance v = '+Math.abs(v).toFixed(1)+' cm'+(real?' on the far side.':' on the same side (virtual).'):'');
+}
+/* Lab 7 prism */
+const COLS=['#e03131','#f08c00','#e6b800','#2b9e44','#00a6fb','#2b2d8f','#9b30d9'],CN=['red','orange','yellow','green','blue','indigo','violet'];
+function drawPrism(t){const[c,g]=ctx('prism'),tilt=+$('tilt').value;$('pv').textContent=tilt;
+ g.clearRect(0,0,900,340);const cx=400,cy=180,rot=tilt*Math.PI/180;
+ const pts=[[0,-120],[-115,95],[115,95]].map(([x,y])=>[cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot)]);
+ dashes(g,t*90);arrow(g,50,cy-45,pts[0][0]-62,cy-28,'#f5a623',6);
+ g.setLineDash([]);
+ txt(g,'white light',110,cy-66,19,'#33475c');
+ g.fillStyle='rgba(150,210,255,.55)';g.strokeStyle='#0a6ebd';g.lineWidth=4;g.beginPath();
+ pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke();
+ txt(g,'prism',cx,cy+55,19,'#0a4d7a');
+ const ex=cx+78,ey=cy+6;
+ COLS.forEach((col,i)=>{const yy=128+i*25+tilt*1.2;dashes(g,t*90);arrow(g,ex,ey,742,yy,col,5);g.setLineDash([]);
+  txt(g,CN[i],752,yy+5,17,col,'left')});
+ txt(g,'red bends least',700,52,18,'#c92a2a');txt(g,'violet bends most',640,330,18,'#9b30d9');
+}
+/* Lab 8 EM */
+const REGIONS=[
+['Radio','Longest wavelength, lowest frequency.','Radio and TV broadcasting, communications.','Generally low risk at normal levels.','#e03131'],
+['Microwave','Shorter wavelength than radio.','Mobile phones, Wi-Fi, satellite links, microwave ovens.','Internal heating of body tissue.','#f08c00'],
+['Infrared','Felt as heat.','Remote controls, thermal imaging, heaters, optical fibres.','Skin burns.','#e8590c'],
+['Visible light','The only region we can see: red to violet.','Vision, photography, optical fibres.','Very bright light can damage eyes.','#37b24d'],
+['Ultraviolet','Just beyond violet.','Sunbeds, detecting forged bank notes, sterilising.','Damages surface cells and eyes; can cause skin cancer.','#7048e8'],
+['X-ray','Very short wavelength, ionising.','Medical imaging of bones, airport security.','Cell mutation and cancer — dose kept low.','#3b5bdb'],
+['Gamma','Shortest wavelength, highest frequency, ionising.','Sterilising equipment, treating cancer, tracers.','Cell mutation and cancer.','#862e9c']];
+function drawEM(t){const[c,g]=ctx('em'),idx=+$('region').value||0;
+ g.clearRect(0,0,900,300);
+ REGIONS.forEach((r,i)=>{const x=35+i*119;g.fillStyle=r[4];g.globalAlpha=i===idx?1:.35;
+  g.fillRect(x,40,112,64);g.globalAlpha=1;txt(g,r[0].split(' ')[0],x+56,68,16,'#fff');
+  if(r[0].includes(' '))txt(g,r[0].split(' ')[1],x+56,90,16,'#fff')});
+ arrow(g,40,132,860,132,'#c92a2a',3);txt(g,'frequency increases →',450,124,17,'#c92a2a');
+ arrow(g,860,158,40,158,'#0a7a42',3);txt(g,'← wavelength increases',450,182,17,'#0a7a42');
+ const cycles=2+idx*2.2;g.strokeStyle=REGIONS[idx][4];g.lineWidth=5;g.beginPath();
+ for(let x=60;x<=840;x+=3){const y=240-36*Math.sin(TAU*cycles*(x-60)/780-TAU*t*2);x===60?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+ txt(g,REGIONS[idx][0]+' wave moving →',450,292,18,REGIONS[idx][4]);
+ const f=+$('ef').value;$('efv').textContent=f;
+ const lam=3.0/f;$('emR').innerHTML='c = f × λ → λ = c / f = (3.0 × 10⁸ m/s) / ('+f+' × 10⁸ Hz) = <b>'+lam.toFixed(2)+' m</b>.';
+}
+/* Lab 9 analogue/digital: both CLEAN by default; noise only on analogue when toggled */
+let adMode='A',adNoise=false;
+function drawAD(t){const[c,g]=ctx('ad');g.clearRect(0,0,900,360);
+ g.strokeStyle='#9db8cc';g.lineWidth=2;g.beginPath();g.moveTo(50,150);g.lineTo(860,150);g.stroke();
+ txt(g,'time →',855,172,15,'#5a7186','right');
+ const sig=x=>150-78*Math.sin(TAU*(x-50)/330-TAU*t*.7)-26*Math.sin(TAU*(x-50)/110-TAU*t*1.4);
+ if(adMode==='A'){
+  // clean smooth continuous curve; optional interference jitter ONLY here
+  g.strokeStyle='#0a6ebd';g.lineWidth=5;g.beginPath();
+  for(let x=50;x<=860;x+=3){let y=sig(x);
+    if(adNoise)y+=14*Math.sin(x*1.7+t*40)+9*Math.sin(x*4.3-t*63);
+    x===50?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();
+  txt(g,'ANALOGUE: smooth and CONTINUOUS — every value possible',450,42,21,'#0a4d7a');
+  txt(g,adNoise?'with interference: the smooth signal is distorted — and the noise cannot be removed':'like a dimmer switch: any brightness, any value',450,322,19,adNoise?'#c92a2a':'#5a7186');
+  $('adR').innerHTML=adNoise?'<b>Analogue + interference:</b> noise is added to the smooth signal and cannot be separated from it afterwards.':'<b>Analogue:</b> one smooth, continuous signal that can take <b>any</b> value. Press “Add interference” to see what noise does to it.';
+ }else{
+  // clean stepped digital signal, NO grey original, NO noise
+  const bits=[],bw=54;let prev=null;
+  g.strokeStyle='#0a7a42';g.lineWidth=5;g.beginPath();
+  for(let i=0;i<15;i++){const x=50+i*bw,mid=sig(x+bw/2),bit=mid<150?1:0;bits.push(bit);
+   const y=bit?78:222;
+   if(prev===null)g.moveTo(x,y);else{g.lineTo(x,prev);g.lineTo(x,y)}
+   g.lineTo(x+bw,y);prev=y}
+  g.stroke();
+  for(let i=0;i<15;i++){const x=50+i*bw,bit=bits[i],y=bit?78:222;
+   g.fillStyle=bit?'#0a7a42':'#c92a2a';g.beginPath();g.arc(x+bw/2,y,17,0,TAU);g.fill();
+   txt(g,String(bit),x+bw/2,y+7,20,'#fff');
+   txt(g,bit?'ON':'OFF',x+bw/2,bit?50:262,14,bit?'#0a7a42':'#c92a2a')}
+  txt(g,'DIGITAL: only two values — 1 = ON (high), 0 = OFF (low)',450,300,20,'#0a7a42');
+  txt(g,'bits: '+bits.join(' '),450,336,20,'#10233f');
+  $('adR').innerHTML='<b>Digital:</b> a clean stepped signal of bits — <b>1 and 0 only</b>, nothing in between. Because there are only two values, it can be regenerated cleanly, so interference matters far less than with analogue.';
+ }}
+/* Lab 10 scope */
+function drawScope(t){const[c,g]=ctx('scope'),amp=+$('samp').value,fr=+$('sfreq').value;
+ $('sav').textContent=amp;$('sfv').textContent=fr;
+ g.clearRect(0,0,900,340);g.fillStyle='#0b2a1e';g.fillRect(40,25,820,270);
+ g.strokeStyle='#1e5c44';g.lineWidth=1;for(let x=40;x<=860;x+=82){g.beginPath();g.moveTo(x,25);g.lineTo(x,295);g.stroke()}
+ for(let y=25;y<=295;y+=54){g.beginPath();g.moveTo(40,y);g.lineTo(860,y);g.stroke()}
+ const trace=(A,cyc,col,w,ph)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();
+  for(let x=50;x<=850;x+=3){const y=160-A*Math.sin(TAU*cyc*(x-50)/800-ph);x===50?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()};
+ trace(55,4,'#8fa8bf',3,0);txt(g,'reference',120,52,16,'#8fa8bf','left');
+ trace(amp*12,fr/100,'#ffb020',5,TAU*t*1.5);txt(g,'your sound',760,52,16,'#ffb020','left');
+ txt(g,'voltage ↑',70,45,15,'#8fa8bf','left');txt(g,'time →',845,288,15,'#8fa8bf','right');
+ txt(g,'taller = LOUDER        more cycles = HIGHER PITCH',450,326,19,'#0a4d7a');
+ $('scopeR').innerHTML='Amplitude '+amp+' → loudness. Frequency '+fr+' Hz → pitch. Period T = 1/f = '+(1000/fr).toFixed(1)+' ms.';
+}
+/* Lab 11 echo/sonar */
+let echoMode='echo';
+function drawEcho(t){const[c,g]=ctx('echo'),d=+$('edist').value;$('edv').textContent=d;
+ g.clearRect(0,0,900,360);
+ const speed=echoMode==='echo'?340:1500,time=2*d/speed;
+ const cycle=3.2,ph=(t%cycle)/cycle,go=ph<.45,back=ph>=.5&&ph<.95;
+ const x0=150,x1=760;
+ if(echoMode==='echo'){
+  g.fillStyle='#bfe3ff';g.fillRect(0,0,900,300);g.fillStyle='#8a6d4b';g.fillRect(0,300,900,60);
+  g.fillStyle='#6b7c8d';g.beginPath();g.moveTo(x1,300);g.lineTo(x1+40,60);g.lineTo(880,60);g.lineTo(880,300);g.closePath();g.fill();
+  txt(g,'CLIFF',825,180,20,'#fff');
+  g.fillStyle='#10233f';g.beginPath();g.arc(x0,255,15,0,TAU);g.fill();g.fillRect(x0-6,268,12,34);
+  txt(g,'YOU shout',x0,338,18,'#10233f');
+  const px=go?x0+(x1-x0)*(ph/.45):back?x1-(x1-x0)*((ph-.5)/.45):x0;
+  if(go||back){for(let r=14;r<60;r+=15){g.strokeStyle=go?'#e03131':'#0a6ebd';g.lineWidth=4;
+   g.beginPath();g.arc(px,255,r,go?-1.1:Math.PI-1.1,go?1.1:Math.PI+1.1);g.stroke()}
+   txt(g,go?'sound pulse →':'← echo returning',px,205,19,go?'#c92a2a':'#0a4d7a')}
+  if(ph>=.95)txt(g,'echo heard!',x0+70,220,22,'#0a7a42');
+ }else{
+  g.fillStyle='#bfe3ff';g.fillRect(0,0,900,90);g.fillStyle='#1b6ca8';g.fillRect(0,90,900,220);
+  g.fillStyle='#8a6d4b';g.fillRect(0,310,900,50);txt(g,'SEA BED',450,342,19,'#fff');
+  g.fillStyle='#c92a2a';g.fillRect(330,58,240,26);g.fillRect(420,30,60,30);txt(g,'SHIP',450,50,17,'#fff');
+  const y0=95,y1=305,py=go?y0+(y1-y0)*(ph/.45):back?y1-(y1-y0)*((ph-.5)/.45):y0;
+  if(go||back){for(let r=14;r<58;r+=15){g.strokeStyle=go?'#ffd43b':'#7bf1a8';g.lineWidth=4;
+   g.beginPath();g.arc(450,py,r,go?0.35:Math.PI+0.35,go?Math.PI-0.35:TAU-0.35);g.stroke()}
+   txt(g,go?'ultrasound pulse ↓':'↑ echo returning',610,py,19,'#fff')}
+ }
+ const shown=go?(d*ph/.45):back?(2*d-d*(ph-.5)/.45):(ph>=.95?2*d:0);
+ txt(g,'distance travelled so far ≈ '+Math.round(shown)+' m of '+(2*d)+' m (there and back)',450,26,18,'#10233f');
+ $('echoR').innerHTML='Distance = (speed × time) / 2. Time for echo = 2 × '+d+' / '+speed+' = <b>'+time.toFixed(2)+' s</b>. Halve it — the pulse goes there AND back.';
+}
+/* Lab 12 sound wavelength */
+function drawSound(t){const[c,g]=ctx('sound'),fr=+$('wfreq').value;$('wfv').textContent=fr;
+ g.clearRect(0,0,900,300);g.fillStyle='#dff1ff';g.fillRect(40,60,820,170);
+ const lam=340/fr,px=Math.max(46,Math.min(430,lam*230));
+ for(let i=0;i<52;i++)for(let j=0;j<5;j++){const x0=58+i*16,dx=11*Math.sin(TAU*(x0-40)/px-TAU*t*2);
+  g.fillStyle='#0a6ebd';g.beginPath();g.arc(x0+dx,88+j*32,6,0,TAU);g.fill()}
+ txt(g,'compressions get closer as frequency rises',450,42,19,'#0a4d7a');
+ g.strokeStyle='#c92a2a';g.lineWidth=3;const bx=450-px/2;
+ g.beginPath();g.moveTo(bx,252);g.lineTo(bx+px,252);g.stroke();txt(g,'λ = '+lam.toFixed(2)+' m',450,282,20,'#c92a2a');
+ $('soundR').innerHTML='v = f × λ → λ = 340 / '+fr+' = <b>'+lam.toFixed(2)+' m</b>. '+(fr>20000?'Ultrasound.':fr>=20?'Inside human hearing (20 Hz–20 kHz).':'Below hearing.');
+}
+/* checks + quiz */
+const CHECKS=[
+['Frequency is doubled in the same medium. What happens to wavelength?',['It doubles','It halves','It stays the same'],1,'Speed is fixed, v = fλ, so λ halves — more, closer waves.'],
+['Sound waves are…',['Transverse','Longitudinal','Neither'],1,'Particles vibrate parallel to travel: compressions and rarefactions.'],
+['Waves spread out most through a gap when…',['Gap much wider than λ','Gap about equal to λ','Gap much narrower than λ'],1,'Diffraction is greatest when gap width ≈ wavelength.'],
+['A ray hits a mirror at 35° to the normal. Angle of reflection?',["35°","55°","90°"],0,'i = r, both from the normal.'],
+['Inside glass, angle 55°, critical angle 42°. What happens?',['Refracts out','Runs along surface','Total internal reflection'],2,'Above c there is no refracted ray at all.'],
+['Object beyond 2F of a converging lens. Image is…',['Real, inverted, diminished','Virtual, upright, magnified','Real, upright, same size'],0,'Image forms between F and 2F.'],
+['Which colour is bent most by a prism?',['Red','Green','Violet'],2,'Violet has the shortest wavelength and bends most.'],
+['Which has the longest wavelength?',['Gamma','Radio','Ultraviolet'],1,'Radio is at the long-wavelength, low-frequency end.'],
+['A digital signal carries…',['Any value','Only 1 and 0','Only sound'],1,'Two values only: on (1) and off (0).'],
+['A taller oscilloscope trace means…',['Higher pitch','Louder sound','Faster sound'],1,'Amplitude controls loudness; frequency controls pitch.'],
+['Echo returns after 2.0 s, speed 340 m/s. Cliff distance?',['680 m','340 m','170 m'],1,'Distance = 340 × 2.0 / 2 = 340 m. Halve the journey.'],
+['Ultrasound is sound with frequency…',['Below 20 Hz','20 Hz–20 kHz','Above 20 kHz'],2,'Above the human hearing range.']];
+const QUIZ=[
+[['v = fλ: f = 5 Hz, λ = 3 m. Speed?',['15 m/s','8 m/s','1.7 m/s'],0,'5 × 3 = 15 m/s.'],
+ ['Which is transverse?',['Sound','Light','Ultrasound'],1,'Light vibrates at right angles to travel.'],
+ ['In shallow water waves…',['Speed up, λ increases','Slow down, λ decreases','Frequency increases'],1,'Frequency stays the same; speed and λ fall.']],
+[['Image in a plane mirror is…',['Real and magnified','Virtual, same size','Inverted'],1,'Same size, upright, virtual, laterally inverted.'],
+ ['Critical angle glass→air is 42°. n = 1/sin c ≈',['0.67','1.5','2.4'],1,'1/sin 42° ≈ 1.5.'],
+ ['Magnifying glass: object inside F gives…',['Real inverted image','Virtual upright magnified','No image'],1,'Virtual, upright, magnified, same side.']],
+[['Order of increasing frequency starts…',['Gamma, X-ray…','Radio, microwave…','Visible, infrared…'],1,'Radio lowest frequency, gamma highest.'],
+ ['Speed of EM waves in vacuum?',['340 m/s','3.0 × 10⁸ m/s','3.0 × 10⁸ km/s'],1,'3.0 × 10⁸ metres per second.'],
+ ['Which is ionising and dangerous to cells?',['Radio','Infrared','Gamma'],2,'X-rays and gamma cause mutation.']],
+[['Speed of sound in air ≈',['34 m/s','340 m/s','3400 m/s'],1,'About 340 m/s.'],
+ ['Higher pitch means…',['Bigger amplitude','Higher frequency','Longer wavelength'],1,'Frequency controls pitch.'],
+ ['Sonar echo 0.40 s, speed in water 1500 m/s. Depth?',['600 m','300 m','150 m'],1,'1500 × 0.40 / 2 = 300 m.']]];
+let checkDone=new Set(),quizDone=new Set();
+function renderQA(el,q,store,scoreId,total,label){
+ el.innerHTML='<b>'+label+'</b> '+q[0]+'<br>'+q[1].map((o,i)=>'<button data-i="'+i+'">'+o+'</button>').join('')+'<div class="feed"></div>';
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===q[2];
+  el.querySelector('.feed').innerHTML=(ok?'✅ Correct! ':'❌ Not quite. ')+q[3];
+  el.querySelector('.feed').style.color=ok?'#0a7a42':'#c92a2a';
+  if(ok&&!store.has(el)){store.add(el);$(scoreId).textContent=store.size+' / '+total}})}
+document.querySelectorAll('[data-check]').forEach(el=>renderQA(el,CHECKS[+el.dataset.check],checkDone,'checkScore',12,'✏️ Check yourself:'));
+document.querySelectorAll('[data-quiz]').forEach(el=>{const qs=QUIZ[+el.dataset.quiz];
+ el.innerHTML='<h3>Chapter quiz</h3>';qs.forEach((q,i)=>{const d=document.createElement('div');d.className='check';el.appendChild(d);
+ renderQA(d,q,quizDone,'score',12,'Q'+(i+1)+'.')})});
+/* controls */
+$('tlT').onclick=()=>{tlMode='T';$('tlT').classList.add('on');$('tlL').classList.remove('on')};
+$('tlL').onclick=()=>{tlMode='L';$('tlL').classList.add('on');$('tlT').classList.remove('on')};
+document.querySelectorAll('[data-ripple]').forEach(b=>b.onclick=()=>{rippleMode=b.dataset.ripple;
+ document.querySelectorAll('[data-ripple]').forEach(x=>x.classList.toggle('on',x===b))});
+$('lensConv').onclick=()=>{lensMode='conv';$('lensConv').classList.add('on');$('lensDiv').classList.remove('on')};
+$('lensDiv').onclick=()=>{lensMode='div';$('lensDiv').classList.add('on');$('lensConv').classList.remove('on')};
+$('adNoise').onclick=()=>{adNoise=!adNoise;$('adNoise').classList.toggle('on',adNoise);
+ $('adNoise').textContent=adNoise?'Remove interference':'Add interference (noise)';
+ if(adNoise&&adMode!=='A'){$('adA').click()}};
+$('fsBtn').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen()}
+ else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}};
+document.addEventListener('fullscreenchange',()=>{
+ $('fsBtn').textContent=document.fullscreenElement?'⛶ Exit full screen':'⛶ Full screen'});
+$('adA').onclick=()=>{adMode='A';$('adA').classList.add('on');$('adD').classList.remove('on')};
+$('adD').onclick=()=>{adMode='D';$('adD').classList.add('on');$('adA').classList.remove('on')};
+$('echoMode').onclick=()=>{echoMode='echo';$('echoMode').classList.add('on');$('sonarMode').classList.remove('on')};
+$('sonarMode').onclick=()=>{echoMode='sonar';$('sonarMode').classList.add('on');$('echoMode').classList.remove('on')};
+REGIONS.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r[0];$('region').appendChild(o)});
+function regionInfo(){const r=REGIONS[+$('region').value];
+ $('regionR').innerHTML='<b>'+r[0]+':</b> '+r[1]+'<br>Uses: '+r[2]+'<br>Dangers: '+r[3]}
+$('region').onchange=regionInfo;regionInfo();
+onscroll=()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'};
+function frame(now){const t=(now-t0)/1000;
+ drawWave(t);drawTL(t);drawRipple(t);drawMirror(t);drawTIR(t);drawLens(t);drawPrism(t);
+ drawEM(t);drawAD(t);drawScope(t);drawEcho(t);drawSound(t);
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
